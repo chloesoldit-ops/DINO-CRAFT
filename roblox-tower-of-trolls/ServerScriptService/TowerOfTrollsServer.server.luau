@@ -1,5 +1,5 @@
 --!nonstrict
--- TOWER OF TROLLS 2.3 — Mayhem
+-- TOWER OF TROLLS 2.4 — Egg Hunt
 -- Put this Script in ServerScriptService. No models or command setup required.
 local Players=game:GetService("Players")
 local MarketplaceService=game:GetService("MarketplaceService")
@@ -15,6 +15,8 @@ local LIVE_SHOP_ENABLED=false -- Enable only after live private purchase testing
 -- Final Boss Skip: configured Developer Product, price controlled by Creator Dashboard.
 local PRODUCTS={skip_boss=3736985491,skip_1=0,skip_3=0,coins_250=0,coins_1200=0,fireworks=0,chaos=0}
 local passOwnership={}
+local supportSpend={}
+local supportOptIn={}
 local powerMode={}
 local flying={}
 local lounging={}
@@ -57,7 +59,7 @@ local SAVE_STORE=if storeOkay then realStore else {
   return temporaryRecords[key]
  end
 }
-if studio then print("Tower 2.3: Studio memory-only test mode.") elseif not storeOkay then warn("Tower data unavailable; purchases and saves disabled.") end
+if studio then print("Tower 2.4: Studio memory-only test mode.") elseif not storeOkay then warn("Tower data unavailable; purchases and saves disabled.") end
 -- Purchases are stored in the same player record as progression for atomic grants.
 local checkpoints={}
 local touchCooldown={}
@@ -145,7 +147,7 @@ local function save(player)
  local points=stats and stats:FindFirstChild("Coins")
  local wins=stats and stats:FindFirstChild("Wins")
  if not (stage and points and wins) then return end
- local data={stage=savedFloor(stage.Value),coins=points.Value,wins=wins.Value,best=player:GetAttribute("BestTimeMs") or 0}
+ local data={stage=savedFloor(stage.Value),coins=points.Value,wins=wins.Value,best=player:GetAttribute("BestTimeMs") or 0,eggMask=player:GetAttribute("EggMask") or 0,hatched=player:GetAttribute("HatchedPets") or 0,speedLevel=player:GetAttribute("SpeedLevel") or 0}
  dataBusy[player]=true
  pcall(function()SAVE_STORE:UpdateAsync(tostring(player.UserId),function(old)
   old=type(old)=="table" and old or {}
@@ -153,6 +155,7 @@ local function save(player)
   local best=data.best
   if previousBest>0 and (best<=0 or previousBest<best) then best=previousBest end
   old.stage=data.stage;old.coins=data.coins;old.wins=math.max(tonumber(old.wins) or 0,data.wins);old.best=best
+  old.eggMask=bit32.bor(tonumber(old.eggMask) or 0,data.eggMask);old.hatched=math.max(tonumber(old.hatched) or 0,data.hatched);old.speedLevel=math.max(tonumber(old.speedLevel) or 0,data.speedLevel)
   return old
  end)end)
  dataBusy[player]=nil
@@ -1027,10 +1030,11 @@ local function applyBenefits(player)
   local mode=powerMode[player] or "normal"
   local speed=(mode=="speed" and owned.speed) or (mode=="fusion" and owned.fusion)
   local gravity=(mode=="gravity" and owned.gravity) or (mode=="fusion" and owned.fusion)
-  humanoid.WalkSpeed=speed and 24 or 16
+  local training=mode=="training" and (player:GetAttribute("SpeedLevel") or 0) or 0
+  humanoid.WalkSpeed=speed and 24 or (16+math.clamp(training,0,5))
   humanoid.UseJumpPower=true
   humanoid.JumpPower=gravity and 65 or 50
-  if speed or gravity then raceEligible[player]=false end
+  if speed or gravity or training>0 then raceEligible[player]=false end
   player:SetAttribute("PowerMode",mode)
  end
  if owned.vip and character and not character:FindFirstChild("RainbowVIPGlow") then
@@ -1088,8 +1092,9 @@ ability.OnServerEvent:Connect(function(p,action,value)
  if os.clock()-(lastAction[p] or -10)<.18 then return end
  lastAction[p]=os.clock()
  if action=="mode" then
-  if value~="normal" and value~="speed" and value~="gravity" and value~="fusion" then return end
-  if value~="normal" and not owned[value] then return end
+  if value~="normal" and value~="speed" and value~="gravity" and value~="fusion" and value~="training" then return end
+  if value=="training" then if (p:GetAttribute("SpeedLevel") or 0)<1 then return end
+  elseif value~="normal" and not owned[value] then return end
   powerMode[p]=value;applyBenefits(p)
  elseif action=="double" and owned.double_jump and not flying[p] and not lounging[p] then
   local a=airState[p]
@@ -1199,6 +1204,7 @@ MarketplaceService.ProcessReceipt=function(receipt)
    local id=tostring(receipt.PurchaseId)
    if not old.receipts[id] then
     old.bossCredits=(tonumber(old.bossCredits) or 0)+1
+    old.supportSpend=(tonumber(old.supportSpend) or 0)+math.max(0,math.floor(tonumber(receipt.CurrencySpent) or 0))
     old.receipts[id]=true
    end
    return old
@@ -1207,6 +1213,7 @@ MarketplaceService.ProcessReceipt=function(receipt)
  dataBusy[p]=nil
  if not ok or type(result)~="table" then return Enum.ProductPurchaseDecision.NotProcessedYet end
  if p.Parent then
+  supportSpend[p]=math.max(0,tonumber(result.supportSpend) or 0)
   p:SetAttribute("BossSkipCredits",tonumber(result.bossCredits) or 0)
   message(p,"Boss skip credit saved! Redeem at floor 61.")
  end
@@ -1276,6 +1283,12 @@ local function initializePlayer(player)
   wins.Value=math.max(0,tonumber(data.wins) or 0)
   player:SetAttribute("BestTimeMs",math.max(0,math.floor(tonumber(data.best) or 0)))
  end
+ local record=ok and type(data)=="table" and data or {}
+ player:SetAttribute("EggMask",math.clamp(math.floor(tonumber(record.eggMask) or 0),0,63))
+ player:SetAttribute("HatchedPets",math.clamp(math.floor(tonumber(record.hatched) or 0),0,6))
+ player:SetAttribute("SpeedLevel",math.clamp(math.floor(tonumber(record.speedLevel) or 0),0,5))
+ supportSpend[player]=math.max(0,math.floor(tonumber(record.supportSpend) or 0))
+ player:SetAttribute("ProgressReady",true)
  player:SetAttribute("BossSkipCredits",ok and type(data)=="table" and (tonumber(data.bossCredits) or 0) or 0)
  player:SetAttribute("TowerDataReady",ok and storeOkay and not studio)
  if player:GetAttribute("BestTimeMs")==nil then player:SetAttribute("BestTimeMs",0) end
@@ -1301,7 +1314,7 @@ Players.PlayerRemoving:Connect(function(player)
  prison[player]=nil;prisonDone[player]=nil
  touchCooldown[player]=nil
  stopSpecial(player);powerMode[player]=nil;airState[player]=nil;lastAction[player]=nil
- passOwnership[player]=nil
+ passOwnership[player]=nil;supportSpend[player]=nil;supportOptIn[player]=nil
  freeBoostCooldown[player]=nil
  resetCooldown[player]=nil
  raceStarted[player]=nil
@@ -1399,5 +1412,81 @@ do
  end
 end
 
-events:SetAttribute("TowerVersion","2.3")
-print("TOWER OF TROLLS 2.3 SERVER READY")
+-- Egg Hunt expansion: server-authoritative free rewards and optional sharing.
+do
+ local petNames={"Cloud Bunny","Ember Fox","Frost Cat","Galaxy Dragon","Neon Phoenix","Troll King"}
+ local eggFloors={1,11,21,31,41,51}
+ local function countEggs(mask)
+  local total=0
+  for i=0,5 do if bit32.band(mask,bit32.lshift(1,i))~=0 then total+=1 end end
+  return total
+ end
+ for index,floor in ipairs(eggFloors) do
+  local center=stagePos(floor)
+  local pos=center+Vector3.new(0,2.1,0)
+  -- Non-colliding eggs sit on real saved-floor markers; one per account.
+  local egg=block("CollectibleEgg_"..index,Vector3.new(1.5,2,1.5),CFrame.new(pos),palette[index],Enum.Material.Neon,false)
+  egg.Shape=Enum.PartType.Ball;egg.CanQuery=false
+  local prompt=Instance.new("ProximityPrompt");prompt.ActionText="Collect";prompt.ObjectText="Egg "..index.."/6";prompt.MaxActivationDistance=8;prompt.RequiresLineOfSight=false;prompt.HoldDuration=.15;prompt.Parent=egg
+  prompt.Triggered:Connect(function(player)
+   local h,root=validCharacter(player)
+   if not h or not player:GetAttribute("ProgressReady") or (not studio and not player:GetAttribute("TowerDataReady")) or prison[player] or flying[player] or lounging[player] or dataBusy[player] then return end
+   if (root.Position-egg.Position).Magnitude>10 then return end
+   local stats=player:FindFirstChild("leaderstats")
+   local stage=stats and stats:FindFirstChild("Stage")
+   if not stage or stage.Value<floor then return end
+   local mask=player:GetAttribute("EggMask") or 0
+   local bit=bit32.lshift(1,index-1)
+   if bit32.band(mask,bit)~=0 then message(player,"Egg already collected. Open PETS.");return end
+   player:SetAttribute("EggMask",bit32.bor(mask,bit))
+   message(player,"EGG FOUND! Open PETS to hatch it for free.")
+   task.spawn(save,player)
+  end)
+ end
+ local action=Instance.new("RemoteEvent");action.Name="EggProgress";action.Parent=events
+ local board=Instance.new("RemoteFunction");board.Name="EggBoard";board.Parent=events
+ local last=setmetatable({}, {__mode="k"})
+ action.OnServerEvent:Connect(function(player,kind,value)
+  local now=os.clock()
+  if now-(last[player] or -10)<.3 then return end
+  last[player]=now
+  if kind=="share" and type(value)=="boolean" then supportOptIn[player]=value;return end
+  if not player:GetAttribute("ProgressReady") or (not studio and not player:GetAttribute("TowerDataReady")) or dataBusy[player] or prison[player] or flying[player] or lounging[player] then return end
+  if kind=="hatch" then
+   local n=player:GetAttribute("HatchedPets") or 0
+   if n>=countEggs(player:GetAttribute("EggMask") or 0) or n>=6 then message(player,"Find another egg on a saved floor first.");return end
+   player:SetAttribute("HatchedPets",n+1)
+   message(player,"HATCHED: "..petNames[n+1].."! Cosmetic pet unlocked.")
+   task.spawn(save,player)
+  elseif kind=="speed" then
+   local level=player:GetAttribute("SpeedLevel") or 0
+   if level>=5 then message(player,"Speed training maxed! Equip it in ABILITIES.");return end
+   local stats=player:FindFirstChild("leaderstats")
+   local coin=stats and stats:FindFirstChild("Coins")
+   local cost=50*(level+1)
+   if not coin or coin.Value<cost then message(player,"Earn "..cost.." coins to train.");return end
+   coin.Value-=cost;player:SetAttribute("SpeedLevel",level+1)
+   if powerMode[player]=="training" then applyBenefits(player) end
+   message(player,"SPEED LEVEL "..(level+1).."! Select TRAINED SPEED in ABILITIES.")
+   task.spawn(save,player)
+  elseif kind=="testCoins" and studio then
+   local stats=player:FindFirstChild("leaderstats");local coin=stats and stats:FindFirstChild("Coins")
+   if coin then coin.Value+=500;raceEligible[player]=false;message(player,"STUDIO ONLY: +500 test coins.") end
+  end
+ end)
+ board.OnServerInvoke=function(player)
+  local ranks,spending={},{}
+  for _,p in ipairs(Players:GetPlayers()) do
+   local stats=p:FindFirstChild("leaderstats");local wins=stats and stats:FindFirstChild("Wins")
+   if wins then table.insert(ranks,{name=p.Name,value=wins.Value}) end
+   if supportOptIn[p] and (supportSpend[p] or 0)>0 then table.insert(spending,{name=p.Name,value=supportSpend[p]}) end
+  end
+  local function order(a,b) if a.value==b.value then return a.name<b.name end return a.value>b.value end
+  table.sort(ranks,order);table.sort(spending,order)
+  while #ranks>10 do table.remove(ranks) end
+  while #spending>10 do table.remove(spending) end
+  return {wins=ranks,spending=spending,own=supportSpend[player] or 0,shared=supportOptIn[player]==true}
+ end
+end
+events:SetAttribute("TowerVersion","2.4")
+print("TOWER OF TROLLS 2.4 SERVER READY")

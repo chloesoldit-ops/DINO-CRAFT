@@ -1,5 +1,5 @@
 --!nonstrict
--- TOWER OF TROLLS 2.3. Put in StarterPlayerScripts.
+-- TOWER OF TROLLS 2.4. Put in StarterPlayerScripts.
 -- Uses standard Roblox chat; no special commands.
 local Players=game:GetService("Players")
 local ReplicatedStorage=game:GetService("ReplicatedStorage")
@@ -133,7 +133,7 @@ local function button(name:string,txt:string,pos:UDim2,size:UDim2):TextButton
  return element
 end
 
-local banner=label("GameTitle","😂 TOWER OF TROLLS 2.3",UDim2.new(.5,-135,0,7),UDim2.fromOffset(270,28),15)
+local banner=label("GameTitle","😂 TOWER OF TROLLS 2.4",UDim2.new(.5,-135,0,7),UDim2.fromOffset(270,28),15)
 banner.BackgroundColor3=Color3.fromRGB(91,44,159)
 stylePanel(banner,Color3.fromRGB(94,48,204),Color3.fromRGB(211,68,173))
 local progress=label("Progress","Floor 1 / 61",UDim2.new(.5,-90,0,39),UDim2.fromOffset(180,28),15)
@@ -342,17 +342,18 @@ local powerList=Instance.new("UIListLayout");powerList.Padding=UDim.new(0,5);pow
 local function powerRow(key,caption,action,value)
  local b=Instance.new("TextButton");b.Size=UDim2.new(1,0,0,35);b.TextColor3=Color3.new(1,1,1);b.BackgroundColor3=Color3.fromRGB(80,65,160);b.Font=Enum.Font.GothamBold;b.TextSize=14;b.Parent=powers
  local function update()
-  local own=key=="normal" or player:GetAttribute("Own_"..key)==true
+  local own=key=="normal" or (key=="training" and (player:GetAttribute("SpeedLevel") or 0)>0) or player:GetAttribute("Own_"..key)==true
   b.Visible=own;b.Text=caption
   if action=="mode" and player:GetAttribute("PowerMode")==value then b.Text=caption.." [ON]" end
   if key=="carpet" and player:GetAttribute("CarpetFlying") then b.Text="EXIT CARPET" end
   if key=="vip" and player:GetAttribute("VIPLounge") then b.Text="EXIT VIP LOUNGE" end
  end
  b.Activated:Connect(function() ability:FireServer(action,value) end)
- for _,attr in ipairs({"Own_"..key,"PowerMode","CarpetFlying","VIPLounge"}) do player:GetAttributeChangedSignal(attr):Connect(update) end
+ for _,attr in ipairs({"Own_"..key,"PowerMode","CarpetFlying","VIPLounge","SpeedLevel"}) do player:GetAttributeChangedSignal(attr):Connect(update) end
  update()
 end
 powerRow("normal","Normal movement","mode","normal")
+powerRow("training","Trained speed","mode","training")
 powerRow("speed","Speed Coil","mode","speed")
 powerRow("gravity","Gravity Coil","mode","gravity")
 powerRow("fusion","Fusion Coil","mode","fusion")
@@ -513,4 +514,89 @@ do
  end
 end
 
-print("TOWER OF TROLLS 2.3 CLIENT READY")
+-- Egg Hunt: one panel for pets, earned speed and optional spending stats.
+do
+ local remote=events:WaitForChild("EggProgress",15)
+ local board=events:WaitForChild("EggBoard",15)
+ if remote and board then
+  local petNames={"Cloud Bunny","Ember Fox","Frost Cat","Galaxy Dragon","Neon Phoenix","Troll King"}
+  local petColors={Color3.fromRGB(215,240,255),Color3.fromRGB(255,118,52),Color3.fromRGB(95,210,255),Color3.fromRGB(172,96,245),Color3.fromRGB(255,205,60),Color3.fromRGB(83,240,140)}
+  local open=button("EggMenu","PETS & STATS",UDim2.fromOffset(13,340),UDim2.fromOffset(155,39))
+  local pane=Instance.new("Frame");pane.Name="EggPanel";pane.AnchorPoint=Vector2.new(.5,.5);pane.Position=UDim2.fromScale(.5,.5);pane.Size=UDim2.new(.9,0,.82,0);pane.BackgroundColor3=Color3.fromRGB(25,30,59);pane.Visible=false;pane.ZIndex=22;pane.Parent=gui
+  local cap=Instance.new("UISizeConstraint");cap.MaxSize=Vector2.new(530,540);cap.Parent=pane
+  local corner=Instance.new("UICorner");corner.CornerRadius=UDim.new(0,14);corner.Parent=pane
+  local scroll=Instance.new("ScrollingFrame");scroll.Size=UDim2.new(1,-16,1,-16);scroll.Position=UDim2.fromOffset(8,8);scroll.CanvasSize=UDim2.fromOffset(0,0);scroll.AutomaticCanvasSize=Enum.AutomaticSize.Y;scroll.ScrollBarThickness=5;scroll.BackgroundTransparency=1;scroll.ZIndex=23;scroll.Parent=pane
+  local layout=Instance.new("UIListLayout");layout.Padding=UDim.new(0,6);layout.Parent=scroll
+  local function line(txt,height,isButton)
+   local w=Instance.new(isButton and "TextButton" or "TextLabel");w.Size=UDim2.new(1,-8,0,height);w.BackgroundColor3=isButton and Color3.fromRGB(80,83,174) or Color3.fromRGB(38,45,80);w.TextColor3=Color3.new(1,1,1);w.TextSize=15;w.Font=Enum.Font.GothamBold;w.TextWrapped=true;w.Text=txt;w.ZIndex=24;w.Parent=scroll
+   local round=Instance.new("UICorner");round.CornerRadius=UDim.new(0,7);round.Parent=w
+   return w
+  end
+  local close=line("EGG HUNT / CLOSE X",34,true)
+  local status=line("",65,false)
+  local hatch=line("HATCH EGG (FREE)",38,true)
+  local train=line("TRAIN SPEED",38,true)
+  local ranks=line("SERVER WINS — refresh below",100,false)
+  local spent=line("Your verified product spending: 0 R$",35,false)
+  local share=line("Share my product spending: OFF",38,true)
+  local support=line("Optional Robux board (products only)",85,false)
+  local refresh=line("REFRESH LEADERBOARDS",34,true)
+  local shared=false
+  local function update()
+   local n=0;local mask=player:GetAttribute("EggMask") or 0
+   for i=0,5 do if bit32.band(mask,bit32.lshift(1,i))~=0 then n+=1 end end
+   local hatched=player:GetAttribute("HatchedPets") or 0
+   local level=player:GetAttribute("SpeedLevel") or 0
+   status.Text="Eggs: "..n.."/6 | Pets: "..hatched.."/6\nEquipped: "..(petNames[hatched] or "None").." | Find eggs at floors 1, 11, 21, 31, 41, 51"
+   hatch.Text=n>hatched and "HATCH NEXT EGG (FREE)" or "FIND ANOTHER EGG"
+   train.Text=level>=5 and "SPEED MAX: 21 STUDS/S" or ("TRAIN SPEED "..level.."/5 • "..(50*(level+1)).." COINS")
+  end
+  local busy=false
+  local function getBoard()
+   if busy then return end;busy=true
+   local ok,data=pcall(function() return board:InvokeServer() end)
+   busy=false;if not ok or type(data)~="table" then return end
+   local a={"SERVER WINS"};for i,r in ipairs(data.wins) do if i<=5 then table.insert(a,i..". "..r.name.." — "..r.value) end end
+   ranks.Text=table.concat(a,"\n");ranks.Size=UDim2.new(1,-8,0,math.max(40,#a*20))
+   spent.Text="Your verified developer-product spending: "..data.own.." R$"
+   shared=data.shared;share.Text="Share my product spending: "..(shared and "ON" or "OFF")
+   local b={"OPTIONAL ROBUX BOARD — PRODUCTS ONLY"};for i,r in ipairs(data.spending) do if i<=5 then table.insert(b,i..". "..r.name.." — "..r.value.." R$") end end
+   if #b==1 then table.insert(b,"No opted-in supporters yet.") end
+   support.Text=table.concat(b,"\n");support.Size=UDim2.new(1,-8,0,math.max(60,#b*20))
+  end
+  open.Activated:Connect(function() pane.Visible=not pane.Visible;if pane.Visible then powers.Visible=false;fullShop.Visible=false;update();task.spawn(getBoard) end end)
+  close.Activated:Connect(function() pane.Visible=false end)
+  fullShop:GetPropertyChangedSignal("Visible"):Connect(function() if fullShop.Visible then pane.Visible=false end end)
+  powers:GetPropertyChangedSignal("Visible"):Connect(function() if powers.Visible then pane.Visible=false end end)
+  hatch.Activated:Connect(function() remote:FireServer("hatch") end)
+  train.Activated:Connect(function() remote:FireServer("speed") end)
+  refresh.Activated:Connect(getBoard)
+  share.Activated:Connect(function() remote:FireServer("share",not shared);task.delay(.5,getBoard) end)
+  if studio then local test=line("STUDIO: ADD 500 TEST COINS",38,true);test.Activated:Connect(function() remote:FireServer("testCoins") end) end
+  for _,attr in ipairs({"EggMask","HatchedPets","SpeedLevel"}) do player:GetAttributeChangedSignal(attr):Connect(update) end
+  update()
+  -- Client-rendered cosmetic companion, no collision or gameplay advantage.
+  local model=nil;local lastPet=0
+  RunService.RenderStepped:Connect(function(dt)
+   local n=player:GetAttribute("HatchedPets") or 0
+   if n~=lastPet then
+    if model then model:Destroy();model=nil end
+    lastPet=n
+    if n>0 then
+     model=Instance.new("Model");model.Name="LocalEggPet";model.Parent=workspace
+     local function piece(name,size,offset,color)
+      local p=Instance.new("Part");p.Name=name;p.Size=size;p.Shape=Enum.PartType.Ball;p.Color=color;p.Material=Enum.Material.SmoothPlastic;p.Anchored=true;p.CanCollide=false;p.CanTouch=false;p.CanQuery=false;p.CFrame=CFrame.new(offset);p.Parent=model;return p
+     end
+     local body=piece("Body",Vector3.new(1.45,1.45,1.45),Vector3.zero,petColors[n]);model.PrimaryPart=body
+     piece("EarL",Vector3.new(.45,.85,.45),Vector3.new(-.47,.82,0),petColors[n]);piece("EarR",Vector3.new(.45,.85,.45),Vector3.new(.47,.82,0),petColors[n])
+     piece("EyeL",Vector3.new(.18,.22,.15),Vector3.new(-.28,.12,-.69),Color3.fromRGB(22,22,35));piece("EyeR",Vector3.new(.18,.22,.15),Vector3.new(.28,.12,-.69),Color3.fromRGB(22,22,35))
+    end
+   end
+   if model and player.Character then
+    local root=player.Character:FindFirstChild("HumanoidRootPart")
+    if root then model:PivotTo(root.CFrame*CFrame.new(3,1+math.sin(os.clock()*3)*.3,2)) end
+   end
+  end)
+ end
+end
+print("TOWER OF TROLLS 2.4 CLIENT READY")

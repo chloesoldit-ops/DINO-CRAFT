@@ -1,0 +1,2 @@
+# Tower 2.4 Egg Hunt
+Stop the playtest. Paste Install_2_4.command.lua into Command Bar and Run. Test eggs at floor 1/11/21/31/41/51, free hatching, training with test coins, speed equip and wins board. Optional Robux board is current-server only, tracks new confirmed developer-product receipts, excludes game passes and simulated purchases, no rewards. Pet is a local cosmetic. Live purchases remain disabled. No Roblox runtime tests performed.
