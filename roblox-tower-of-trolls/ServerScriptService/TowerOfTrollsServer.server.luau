@@ -1,5 +1,5 @@
 --!nonstrict
--- TOWER OF TROLLS 2.2 — Stability
+-- TOWER OF TROLLS 2.3 — Mayhem
 -- Put this Script in ServerScriptService. No models or command setup required.
 local Players=game:GetService("Players")
 local MarketplaceService=game:GetService("MarketplaceService")
@@ -57,7 +57,7 @@ local SAVE_STORE=if storeOkay then realStore else {
   return temporaryRecords[key]
  end
 }
-if studio then print("Tower 2.2: Studio memory-only test mode.") elseif not storeOkay then warn("Tower data unavailable; purchases and saves disabled.") end
+if studio then print("Tower 2.3: Studio memory-only test mode.") elseif not storeOkay then warn("Tower data unavailable; purchases and saves disabled.") end
 -- Purchases are stored in the same player record as progression for atomic grants.
 local checkpoints={}
 local touchCooldown={}
@@ -127,7 +127,7 @@ local function teleport(player,stage)
   local target=stagePos(stage)+Vector3.new(0,5,0)
   if prison[player] then target=Vector3.new(80,15,0) end
   local sign=stage%2==0 and -1 or 1
-  if stage==STAGES or stage%10==5 or stage%10==8 then root.CFrame=CFrame.lookAt(target,target+Vector3.new(1,0,0)) else root.CFrame=CFrame.lookAt(target,target+Vector3.new(-.25,0,sign)) end
+  if stage==STAGES or stage%10==5 or stage%10==8 or stage==7 or stage==27 or stage==47 then root.CFrame=CFrame.lookAt(target,target+Vector3.new(1,0,0)) else root.CFrame=CFrame.lookAt(target,target+Vector3.new(-.25,0,sign)) end
  end
 end
 local function returnToSavedFloor(player)
@@ -213,7 +213,7 @@ end)
 local function neonText(part,text)
  local gui=Instance.new("BillboardGui")
  gui.Adornee=part;gui.Size=UDim2.fromOffset(250,75)
- gui.StudsOffset=Vector3.new(0,8,0);gui.AlwaysOnTop=true;gui.MaxDistance=120;gui.Parent=part
+ gui.StudsOffset=Vector3.new(0,5,0);gui.AlwaysOnTop=false;gui.MaxDistance=40;gui.Parent=part
  local label=Instance.new("TextLabel")
  label.Size=UDim2.fromScale(1,1);label.BackgroundTransparency=1
  label.Text=text;label.TextScaled=true;label.Font=Enum.Font.GothamBlack
@@ -547,7 +547,7 @@ end
 local function prankSign(part,words)
  local g=Instance.new("BillboardGui")
  g.Size=UDim2.fromOffset(175,55);g.StudsOffset=Vector3.new(0,3,0)
- g.Adornee=part;g.AlwaysOnTop=true;g.MaxDistance=90;g.Parent=part
+ g.Adornee=part;g.AlwaysOnTop=false;g.MaxDistance=28;g.Parent=part
  local t=Instance.new("TextLabel")
  t.Size=UDim2.fromScale(1,1);t.BackgroundTransparency=1
  t.Text=words;t.TextScaled=true;t.Font=Enum.Font.GothamBlack
@@ -780,13 +780,16 @@ local function finalBoss(center)
  gate(4,P(0,27.5,5.5),"4/4 - JUMP TO FINISH")
 end
 -- 2.1: Six extended skill gauntlets. No extra checkpoints.
-local gauntletFloors={[5]=1,[15]=2,[25]=3,[35]=4,[45]=5,[55]=6}
+local gauntletFloors={[5]=1,[15]=2,[25]=3,[35]=4,[45]=5,[55]=6,[7]=7,[27]=8,[47]=9}
 stageNames[5]="Laser Switchback"
 stageNames[15]="Needle Marathon"
 stageNames[25]="Balance Labyrinth"
 stageNames[35]="Wall Wrap Academy"
 stageNames[45]="Ghost Forks"
 stageNames[55]="Collapsing Nightmare"
+stageNames[7]="Moving Mayhem"
+stageNames[27]="Pulse Panic"
+stageNames[47]="Spinner Showdown"
 local function gauntlet(stage,center,color,kind)
  local direction=stage%4==1 and 1 or -1
  local corners={Vector3.zero,Vector3.new(24,0,0),Vector3.new(24,0,24*direction),Vector3.new(0,0,24*direction),Vector3.zero}
@@ -810,6 +813,8 @@ local function gauntlet(stage,center,color,kind)
   if kind==4 then size=corner and Vector3.new(5,1,5) or Vector3.new(3.8,1,3.8) end
   if kind==5 and not corner then size=Vector3.new(2.4,1,2.4) end
   if kind==6 and not corner then size=Vector3.new(2.3,1,2.3) end
+  if kind==7 and not corner then size=Vector3.new(3.5,1,3.5) end
+  if (kind==8 or kind==9) and corner then size=Vector3.new(6,1,6) end
   local pad=block("Gauntlet_"..stage.."_"..i,size,cf,corner and gold or color,Enum.Material.SmoothPlastic,true)
   if i==1 then prankSign(pad,stageNames[stage].." - NO SAVE") end
   if kind==1 and corner then
@@ -828,8 +833,29 @@ local function gauntlet(stage,center,color,kind)
    prankSign(other,"TRUST ME")
   elseif kind==6 and not corner then
    vanishingPad(pad)
+  elseif kind==7 and i%4==2 then
+   TweenService:Create(pad,TweenInfo.new(1.8,Enum.EasingStyle.Sine,Enum.EasingDirection.InOut,-1,true),{Position=pos+cf.RightVector*1.6}):Play()
+  elseif kind==8 and corner then
+   local beam=secretHazard(pos+cf.RightVector*1.8+Vector3.new(0,1,0),Vector3.new(.55,.45,2.8),true)
+   TweenService:Create(beam,TweenInfo.new(1.45,Enum.EasingStyle.Sine,Enum.EasingDirection.InOut,-1,true),{Position=pos-cf.RightVector*1.8+Vector3.new(0,1,0)}):Play()
+  elseif kind==9 and corner then
+   spinner(pos+Vector3.new(0,1.2,0),stage+i)
   end
   if corner then coinPad(pos+Vector3.new(0,2.5,0),stage,i) end
+ end
+end
+-- Start lobby and a Studio-only practice target.
+do
+ local center=stagePos(1)+Vector3.new(11,0,0)
+ block("StartLobby",Vector3.new(16,1.3,15),CFrame.new(center),Color3.fromRGB(32,37,63),Enum.Material.SmoothPlastic,true)
+ local sign=decorative("LobbySign",Vector3.new(1,1,1),center+Vector3.new(0,0,5),Color3.new(1,1,1))
+ sign.Transparency=1;neonText(sign,"61 FLOORS | TRUST NOTHING")
+ for side=-1,1,2 do
+  decorative("LobbyRim",Vector3.new(16,.18,.3),center+Vector3.new(0,.75,side*7.4),Color3.fromRGB(103,220,255))
+ end
+ if studio then
+  local dummy=block("SlapPracticeDummy",Vector3.new(2.5,4,2.5),CFrame.new(center+Vector3.new(3,2.8,0)),Color3.fromRGB(255,195,70),Enum.Material.SmoothPlastic,true)
+  prankSign(dummy,"STUDIO SLAP DUMMY")
  end
 end
 for stage=1,STAGES+1 do
@@ -848,7 +874,7 @@ for stage=1,STAGES+1 do
   local spawn=Instance.new("SpawnLocation")
   spawn.Name="RainbowRushSpawn";spawn.Size=Vector3.new(7,.5,7)
   spawn.Position=center+Vector3.new(0,.9,0);spawn.Anchored=true;spawn.Neutral=true
-  spawn.CanCollide=true;spawn.Transparency=.35;spawn.Parent=mapFolder
+  spawn.CanCollide=false;spawn.Transparency=1;spawn.Parent=mapFolder
  elseif stage==STAGES+1 then
   sparkles(checkpoint,color);finishPodium(center)
  end
@@ -1187,6 +1213,15 @@ MarketplaceService.ProcessReceipt=function(receipt)
  return Enum.ProductPurchaseDecision.PurchaseGranted
 end
 redeemBoss.OnServerEvent:Connect(function(p)
+ if studio then
+  local stats=p:FindFirstChild("leaderstats")
+  local st=stats and stats:FindFirstChild("Stage")
+  if st and st.Value==STAGES and p:GetAttribute("StudioAllPasses") and not prison[p] then
+   raceEligible[p]=false;raceStarted[p]=nil;st.Value=STAGES+1;teleport(p,STAGES+1)
+   message(p,"STUDIO ONLY: boss skip simulated. No Robux spent.")
+  else message(p,"Studio boss skip: enable test passes and go to floor 61.") end
+  return
+ end
  if not liveData(p) or prison[p] then return end
  local stats=p:FindFirstChild("leaderstats")
  local st=stats and stats:FindFirstChild("Stage")
@@ -1306,7 +1341,20 @@ do
   if now-(lastSlap[p] or -100)<12 then return end
   lastSlap[p]=now
   local h,root=validCharacter(p)
-  if not h or safe(p,root) then message(p,"No slapping in safe zones.");return end
+  local dummy=studio and mapFolder:FindFirstChild("SlapPracticeDummy")
+  if h and dummy and p:GetAttribute("StudioAllPasses") and not prison[p] and not flying[p] and not lounging[p] then
+   local offset=dummy.Position-root.Position
+   if offset.Magnitude<=8 and offset.Magnitude>.1 and root.CFrame.LookVector:Dot(offset.Unit)>.1 and not dummy:GetAttribute("Busy") then
+    dummy:SetAttribute("Busy",true)
+    local original=dummy.CFrame
+    dummy.Color=Color3.fromRGB(255,80,95)
+    TweenService:Create(dummy,TweenInfo.new(.16),{CFrame=original+Vector3.new(2,1.4,0)}):Play()
+    task.delay(.45,function() if dummy.Parent then dummy.CFrame=original;dummy.Color=Color3.fromRGB(255,195,70);dummy:SetAttribute("Busy",false) end end)
+    message(p,"BONK! Practice slap landed.")
+    return
+   end
+  end
+  if not h or safe(p,root) then message(p,"No slapping in safe zones. Studio: try the lobby dummy.");return end
   local target,targetRoot,best
   local forward=Vector3.new(root.CFrame.LookVector.X,0,root.CFrame.LookVector.Z)
   for _,other in ipairs(Players:GetPlayers()) do
@@ -1351,5 +1399,5 @@ do
  end
 end
 
-events:SetAttribute("TowerVersion","2.2")
-print("TOWER OF TROLLS 2.2 SERVER READY")
+events:SetAttribute("TowerVersion","2.3")
+print("TOWER OF TROLLS 2.3 SERVER READY")

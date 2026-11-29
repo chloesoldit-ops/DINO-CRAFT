@@ -1,5 +1,5 @@
 --!nonstrict
--- TOWER OF TROLLS 2.2. Put in StarterPlayerScripts.
+-- TOWER OF TROLLS 2.3. Put in StarterPlayerScripts.
 -- Uses standard Roblox chat; no special commands.
 local Players=game:GetService("Players")
 local ReplicatedStorage=game:GetService("ReplicatedStorage")
@@ -117,6 +117,9 @@ stageNames[25]="Balance Labyrinth"
 stageNames[35]="Wall Wrap Academy"
 stageNames[45]="Ghost Forks"
 stageNames[55]="Collapsing Nightmare"
+stageNames[7]="Moving Mayhem"
+stageNames[27]="Pulse Panic"
+stageNames[47]="Spinner Showdown"
 local stageHints={}
 for i=1,61 do stageHints[i]="Good luck." end
 local function button(name:string,txt:string,pos:UDim2,size:UDim2):TextButton
@@ -130,31 +133,32 @@ local function button(name:string,txt:string,pos:UDim2,size:UDim2):TextButton
  return element
 end
 
-local banner=label("GameTitle","😂 TOWER OF TROLLS 2.2",UDim2.new(.5,-178,0,7),UDim2.fromOffset(356,38),18)
+local banner=label("GameTitle","😂 TOWER OF TROLLS 2.3",UDim2.new(.5,-135,0,7),UDim2.fromOffset(270,28),15)
 banner.BackgroundColor3=Color3.fromRGB(91,44,159)
 stylePanel(banner,Color3.fromRGB(94,48,204),Color3.fromRGB(211,68,173))
-local progress=label("Progress","Floor 1 / 61",UDim2.new(.5,-112,0,49),UDim2.fromOffset(224,36),17)
+local progress=label("Progress","Floor 1 / 61",UDim2.new(.5,-90,0,39),UDim2.fromOffset(180,28),15)
 stylePanel(progress,Color3.fromRGB(41,74,168),Color3.fromRGB(34,138,190))
 local currency=label("Currency","🪙 Coins: 0   🏆 Wins: 0",UDim2.new(0,13,0,63),UDim2.fromOffset(226,36),14)
-local timer=label("RaceTimer","⏱️ 00:00.0   🥇 BEST —",UDim2.new(.5,-145,0,131),UDim2.fromOffset(290,34),14)
+local timer=label("RaceTimer","⏱️ 00:00.0   🥇 BEST —",UDim2.new(1,-208,0,8),UDim2.fromOffset(196,28),12)
 timer.BackgroundColor3=Color3.fromRGB(34,59,105)
 local stageTitle=label("StageTheme","STAGE 1 · ROOKIE RAINBOW",
- UDim2.new(.5,-165,0,174),UDim2.fromOffset(330,30),14)
+ UDim2.new(.5,-130,0,83),UDim2.fromOffset(260,25),12)
 stageTitle.BackgroundColor3=Color3.fromRGB(59,92,142)
 stylePanel(stageTitle,Color3.fromRGB(46,104,178),Color3.fromRGB(91,62,167))
 local progressBack=Instance.new("Frame")
 progressBack.Name="ProgressBack"
-progressBack.Position=UDim2.new(.5,-140,0,88)
-progressBack.Size=UDim2.fromOffset(280,7)
+progressBack.Position=UDim2.new(.5,-90,0,71)
+progressBack.Size=UDim2.fromOffset(180,6)
 progressBack.BackgroundColor3=Color3.fromRGB(45,40,93)
 progressBack.BorderSizePixel=0;progressBack.Parent=gui
 local progressFill=Instance.new("Frame")
 progressFill.Name="ProgressFill";progressFill.Size=UDim2.fromScale(0,1)
 progressFill.BackgroundColor3=Color3.fromRGB(92,251,188)
 progressFill.BorderSizePixel=0;progressFill.Parent=progressBack
-local instructions=label("Instructions","Trust nothing.",UDim2.new(.5,-195,0,102),UDim2.fromOffset(390,26),12)
-local notification=label("Notification","",UDim2.new(.5,-190,0,212),UDim2.fromOffset(380,50),16)
+local instructions=label("Instructions","Trust nothing.",UDim2.new(.5,-130,0,112),UDim2.fromOffset(260,22),11)
+local notification=label("Notification","",UDim2.new(.5,-155,1,-120),UDim2.fromOffset(310,42),14)
 notification.Visible=false
+notification.ZIndex=30
 notification.BackgroundColor3=Color3.fromRGB(24,100,99)
 
 local shop=button("CosmeticShop","🛒 SHOP",UDim2.new(0,13,0,107),UDim2.fromOffset(155,43))
@@ -270,6 +274,7 @@ local function row(titleText:string,key:string,kind:string,detail:string)
    buy.BackgroundColor3=Color3.fromRGB(121,61,189)
    if kind=="pass" and player:GetAttribute("Own_"..key) then buy.Text="OWNED";buy.BackgroundColor3=Color3.fromRGB(43,125,80)
    elseif key=="skip_boss" and (player:GetAttribute("BossSkipCredits") or 0)>0 then buy.Text="REDEEM CREDIT"
+   elseif studio and key=="skip_boss" then buy.Text="TEST SKIP"
    else buy.Text=price end
   end
   if kind=="pass" then player:GetAttributeChangedSignal("Own_"..key):Connect(refresh) end
@@ -286,7 +291,10 @@ local function row(titleText:string,key:string,kind:string,detail:string)
   buy.Activated:Connect(function()
    if kind=="pass" and player:GetAttribute("Own_"..key) then return end
    if not studio and not (rawCatalog and rawCatalog.live) then notification.Text="Shop is being tested. Purchases disabled.";notification.Visible=true;task.delay(3,function() notification.Visible=false end);return end
-   if studio then notification.Text="Studio test: real purchases disabled.";notification.Visible=true;task.delay(3,function() notification.Visible=false end);return end
+   if studio then
+    if key=="skip_boss" then events:WaitForChild("RedeemBossSkip"):FireServer();fullShop.Visible=false;return end
+    notification.Text="Studio test: click TEST ALL PASSES.";notification.Visible=true;task.delay(3,function() notification.Visible=false end);return
+   end
    if key=="skip_boss" then
     local stats=player:FindFirstChild("leaderstats")
     local stage=stats and stats:FindFirstChild("Stage")
@@ -505,4 +513,4 @@ do
  end
 end
 
-print("TOWER OF TROLLS 2.2 CLIENT READY")
+print("TOWER OF TROLLS 2.3 CLIENT READY")
