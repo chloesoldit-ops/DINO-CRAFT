@@ -1,5 +1,5 @@
 --!nonstrict
--- TOWER OF TROLLS 2.5 — Skyline
+-- TOWER OF TROLLS 2.6 — High Rise
 -- Put this Script in ServerScriptService. No models or command setup required.
 local Players=game:GetService("Players")
 local MarketplaceService=game:GetService("MarketplaceService")
@@ -59,7 +59,7 @@ local SAVE_STORE=if storeOkay then realStore else {
   return temporaryRecords[key]
  end
 }
-if studio then print("Tower 2.5: Studio memory-only test mode.") elseif not storeOkay then warn("Tower data unavailable; purchases and saves disabled.") end
+if studio then print("Tower 2.6: Studio memory-only test mode.") elseif not storeOkay then warn("Tower data unavailable; purchases and saves disabled.") end
 -- Purchases are stored in the same player record as progression for atomic grants.
 local checkpoints={}
 local touchCooldown={}
@@ -1548,5 +1548,49 @@ do
   for i=1,3 do art("EquipmentCase",Vector3.new(1.7,1.1,1.3),CFrame.new(pos+Vector3.new(5.7,1.25,-5+(i-1)*1.6)),Color3.fromRGB(83,91,77),Enum.Material.Metal) end
  end
 end
-events:SetAttribute("TowerVersion","2.5")
-print("TOWER OF TROLLS 2.5 SERVER READY")
+-- High Rise: structural detail without new collidable obstacles.
+do
+ local visual=mapFolder:FindFirstChild("SkylineDecor")
+ local steel=Color3.fromRGB(74,82,90)
+ local amber=Color3.fromRGB(239,172,62)
+ local function art(name,size,cf,color,material)
+  local p=Instance.new("Part");p.Name=name;p.Size=size;p.CFrame=cf;p.Color=color;p.Material=material;p.Anchored=true;p.CanCollide=false;p.CanTouch=false;p.CanQuery=false;p.CastShadow=false;p.Parent=visual;return p
+ end
+ local function beam(a,b,width,color)
+  local d=(b-a).Magnitude
+  if d>.01 then art("StructuralBrace",Vector3.new(width,width,d),CFrame.lookAt((a+b)/2,b),color,Enum.Material.Metal) end
+ end
+ -- Compact central steel truss, entirely inside the spiral's central void.
+ for floor=1,61,3 do
+  local y=stagePos(floor).Y
+  for side=-1,1,2 do
+   beam(Vector3.new(side*2.5,y,-2.5),Vector3.new(side*2.5,y+30,2.5),.22,steel)
+   beam(Vector3.new(side*2.5,y,2.5),Vector3.new(side*2.5,y+30,-2.5),.22,steel)
+  end
+ end
+ -- Road markings and illuminated window bands below the tower.
+ for i=-4,4 do
+  art("Road",Vector3.new(8,.08,460),CFrame.new(i*47+23.5,-138.43,0),Color3.fromRGB(39,42,45),Enum.Material.Asphalt)
+  art("Road",Vector3.new(460,.08,8),CFrame.new(0,-138.43,i*47+23.5),Color3.fromRGB(39,42,45),Enum.Material.Asphalt)
+ end
+ for _,building in ipairs(visual:GetChildren()) do
+  if building.Name=="CityBuilding" then
+   local size,pos=building.Size,building.Position
+   for j=1,3 do
+    local y=pos.Y-size.Y/2+size.Y*j/4
+    art("WindowBand",Vector3.new(size.X*.78,.5,.09),CFrame.new(pos.X,y,pos.Z-size.Z/2-.31),Color3.fromRGB(233,194,132),Enum.Material.Neon)
+   end
+  end
+ end
+ -- Milestone floor identification plates, close-range only.
+ for floor=1,51,10 do
+  local marker=checkpoints[floor]
+  if marker then
+   local plate=art("FloorNumberPlate",Vector3.new(2.6,1.4,.12),marker.CFrame*CFrame.new(0,1.4,3.35),steel,Enum.Material.Metal)
+   local surface=Instance.new("SurfaceGui");surface.Face=Enum.NormalId.Back;surface.SizingMode=Enum.SurfaceGuiSizingMode.PixelsPerStud;surface.PixelsPerStud=45;surface.Parent=plate
+   local label=Instance.new("TextLabel");label.Size=UDim2.fromScale(1,1);label.BackgroundTransparency=1;label.Text=string.format("LEVEL %02d",floor);label.TextScaled=true;label.Font=Enum.Font.GothamBold;label.TextColor3=amber;label.Parent=surface
+  end
+ end
+end
+events:SetAttribute("TowerVersion","2.6")
+print("TOWER OF TROLLS 2.6 SERVER READY")
