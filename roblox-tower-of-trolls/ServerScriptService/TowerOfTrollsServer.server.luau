@@ -1,5 +1,5 @@
 --!nonstrict
--- TOWER OF TROLLS 2.6 — High Rise
+-- TOWER OF TROLLS 2.7 — 200 Floor Expedition
 -- Put this Script in ServerScriptService. No models or command setup required.
 local Players=game:GetService("Players")
 local MarketplaceService=game:GetService("MarketplaceService")
@@ -31,12 +31,12 @@ for name,id in pairs(PRODUCTS) do
  if id>0 then productIndex[id]=name end
 end
 -- Version 1.2: multiplayer betrayal bridges
-local STAGES=61
+local STAGES=200
 local bossProgress=setmetatable({}, {__mode="k"})
 local CHECKPOINT_INTERVAL=10
 local function savedFloor(stage)
  if stage>=STAGES+1 then return STAGES+1 end
- return math.min(51,1+math.floor((math.clamp(stage,1,STAGES)-1)/CHECKPOINT_INTERVAL)*CHECKPOINT_INTERVAL)
+ return math.min(191,1+math.floor((math.clamp(stage,1,STAGES)-1)/CHECKPOINT_INTERVAL)*CHECKPOINT_INTERVAL)
 end
 local STAGE_LENGTH=30
 local TOWER_RADIUS=13.5
@@ -59,7 +59,7 @@ local SAVE_STORE=if storeOkay then realStore else {
   return temporaryRecords[key]
  end
 }
-if studio then print("Tower 2.6: Studio memory-only test mode.") elseif not storeOkay then warn("Tower data unavailable; purchases and saves disabled.") end
+if studio then print("Tower 2.7: Studio memory-only test mode.") elseif not storeOkay then warn("Tower data unavailable; purchases and saves disabled.") end
 -- Purchases are stored in the same player record as progression for atomic grants.
 local checkpoints={}
 local touchCooldown={}
@@ -151,7 +151,8 @@ local function save(player)
  dataBusy[player]=true
  pcall(function()SAVE_STORE:UpdateAsync(tostring(player.UserId),function(old)
   old=type(old)=="table" and old or {}
-  local previousBest=tonumber(old.best) or 0
+  local previousBest=old.courseLength==STAGES and (tonumber(old.best) or 0) or 0
+  if old.courseLength~=STAGES then old.legacyBest61=old.best;old.courseLength=STAGES end
   local best=data.best
   if previousBest>0 and (best<=0 or previousBest<best) then best=previousBest end
   old.stage=data.stage;old.coins=data.coins;old.wins=math.max(tonumber(old.wins) or 0,data.wins);old.best=best
@@ -166,7 +167,7 @@ replayEvent.OnServerEvent:Connect(function(player)
  local stage=stats and stats:FindFirstChild("Stage")
  if not stage then return end
  if stage.Value<=STAGES then
-  message(player,"🏁 Finish all 61 floors to unlock replay!")
+  message(player,"🏁 Finish all 200 floors to unlock replay!")
   return
  end
  stage.Value=1
@@ -803,6 +804,17 @@ stageNames[55]="Collapsing Nightmare"
 stageNames[7]="Moving Mayhem"
 stageNames[27]="Pulse Panic"
 stageNames[47]="Spinner Showdown"
+-- Distinct named layouts for every expansion floor, shared with the HUD.
+do
+ local districts={"Steelworks","Glass Heights","Storm Deck","Crane Yard","Reactor","Night Shift","Sky Foundry"}
+ local trials={"Needle Chain","Moving Ledges","Balance Beams","Ghost Fork","Offset Pillars","Laser Crossing","Zigzag","Collapse Run","Wall Weave","Spinner Island","Staggered Steps","Narrow Arc","Switchback","Twin Ledges","Pulse Deck","Long Jump","Stepping Stones","Broken Bridge","Precision Spiral","Last Edge"}
+ for floor=61,199 do
+  local district=math.min(7,math.floor((floor-61)/20)+1)
+  local trial=(floor-61)%20+1
+  stageNames[floor]=districts[district].." / "..trials[trial]
+ end
+ stageNames[200]="FINAL BOSS: THE IMPOSSIBLE EXAM"
+end
 local function gauntlet(stage,center,color,kind)
  local direction=stage%4==1 and 1 or -1
  local corners={Vector3.zero,Vector3.new(24,0,0),Vector3.new(24,0,24*direction),Vector3.new(0,0,24*direction),Vector3.zero}
@@ -862,13 +874,70 @@ do
  local center=stagePos(1)+Vector3.new(11,0,0)
  block("StartLobby",Vector3.new(16,1.3,15),CFrame.new(center),Color3.fromRGB(32,37,63),Enum.Material.SmoothPlastic,true)
  local sign=decorative("LobbySign",Vector3.new(1,1,1),center+Vector3.new(0,0,5),Color3.new(1,1,1))
- sign.Transparency=1;neonText(sign,"61 FLOORS | TRUST NOTHING")
+ sign.Transparency=1;neonText(sign,"200 FLOORS | TRUST NOTHING")
  for side=-1,1,2 do
   decorative("LobbyRim",Vector3.new(16,.18,.3),center+Vector3.new(0,.75,side*7.4),Color3.fromRGB(103,220,255))
  end
  if studio then
   local dummy=block("SlapPracticeDummy",Vector3.new(2.5,4,2.5),CFrame.new(center+Vector3.new(3,2.8,0)),Color3.fromRGB(255,195,70),Enum.Material.SmoothPlastic,true)
   prankSign(dummy,"STUDIO SLAP DUMMY")
+ end
+end
+-- 139 deterministic, individually seeded expansion layouts.
+-- 16 landings including the next marker; modest rises and bounded gaps.
+local function expedition(stage,center,color)
+ local rng=Random.new(stage*104729+2700)
+ local trial=(stage-61)%20+1
+ local district=math.min(7,math.floor((stage-61)/20)+1)
+ local direction=stage%2==0 and -1 or 1
+ local material=({Enum.Material.DiamondPlate,Enum.Material.Metal,Enum.Material.Concrete,Enum.Material.CorrodedMetal,Enum.Material.Slate,Enum.Material.Metal,Enum.Material.DiamondPlate})[district]
+ local accent=({Color3.fromRGB(103,111,122),Color3.fromRGB(110,155,174),Color3.fromRGB(91,110,135),Color3.fromRGB(173,130,70),Color3.fromRGB(94,137,112),Color3.fromRGB(96,91,129),Color3.fromRGB(133,105,91)})[district]
+ local phase=rng:NextNumber(0,math.pi*2)
+ local nodes={center}
+ for i=1,15 do
+  local t=i/16
+  local radius=TOWER_RADIUS+math.sin(math.pi*t)*(math.sin(t*math.pi*4+phase)*1.1+(trial%3-1)*.65)
+  local angle=direction*(2*math.pi*t+.035*math.sin(t*math.pi*4+phase)*math.sin(math.pi*t))
+  local rise=i*STAGE_LENGTH/16+.23*math.sin(i*1.3+phase)*math.sin(math.pi*t)
+  nodes[i+1]=Vector3.new(radius*math.cos(angle),center.Y+rise,radius*math.sin(angle))
+ end
+ nodes[17]=stagePos(stage+1)
+ for i=1,15 do
+  local pos,nextPos=nodes[i+1],nodes[i+2]
+  local flat=Vector3.new(nextPos.X-pos.X,0,nextPos.Z-pos.Z)
+  local cf=CFrame.lookAt(pos,pos+flat)
+  local rest=i%5==0
+  local needle=(trial==1 or trial==19 or (district>=5 and trial==20))
+  local w=rest and 4.6 or (needle and 1 or rng:NextNumber(district>=5 and 1.35 or 1.9,3.2))
+  local size=Vector3.new(w,1,w)
+  if not rest then
+   if trial==3 or trial==12 then size=Vector3.new(1,1,4.1)
+   elseif trial==5 or trial==11 then size=Vector3.new(1.2,1,2.3)
+   elseif trial==16 then size=Vector3.new(1.4,1,1.4)
+   elseif trial==14 then size=Vector3.new(3.7,1,1.1)
+   elseif trial==17 and i%2==0 then size=Vector3.new(1,1,1)
+   elseif trial==7 or trial==13 then size=Vector3.new(1.5,1,3.1)
+   end
+  end
+  if (trial==2 or trial==8 or trial==18) and not rest then size=Vector3.new(3,1,3) end
+  local pad=block("ExpeditionPad_"..stage.."_"..i,size,cf,accent:Lerp(color,.16),material,true)
+  if i==1 then prankSign(pad,stageNames[stage]) end
+  if trial==2 and i%4==2 then
+   TweenService:Create(pad,TweenInfo.new(1.8,Enum.EasingStyle.Sine,Enum.EasingDirection.InOut,-1,true),{Position=pos+cf.RightVector*.8}):Play()
+  elseif (trial==8 or trial==18) and i%3==1 and not rest then
+   vanishingPad(pad)
+  elseif (trial==6 or trial==15) and rest then
+   local beam=secretHazard(pos+cf.RightVector*1.5+Vector3.new(0,1,0),Vector3.new(.35,.45,2.4),true)
+   TweenService:Create(beam,TweenInfo.new(1.5,Enum.EasingStyle.Sine,Enum.EasingDirection.InOut,-1,true),{Position=pos-cf.RightVector*1.5+Vector3.new(0,1,0)}):Play()
+  elseif trial==10 and rest then spinner(pos+Vector3.new(0,1.3,0),stage+i)
+  elseif trial==9 and rest then
+   block("ExpeditionWall_"..stage.."_"..i,Vector3.new(.5,2.7,1.45),cf*CFrame.new(0,1.85,0),Color3.fromRGB(45,49,56),Enum.Material.Concrete,true)
+  elseif trial==4 and i%4==1 then
+   local fake=fakeFloor(pos+cf.RightVector*3.5,size,pad.Color);fake.Material=material;prankSign(fake,"SAFE?")
+  elseif trial==14 and i%4==1 then
+   local fake=fakeFloor(pos-cf.RightVector*3.3,size,pad.Color);fake.Material=material
+  end
+  if i==5 or i==10 then coinPad(pos+Vector3.new(0,2.5,0),stage,i) end
  end
 end
 for stage=1,STAGES+1 do
@@ -897,6 +966,8 @@ for stage=1,STAGES+1 do
   betrayalCourse(stage,center,color)
  elseif stage<=STAGES and gauntletFloors[stage] then
   gauntlet(stage,center,color,gauntletFloors[stage])
+ elseif stage>=61 and stage<STAGES then
+  expedition(stage,center,color)
  elseif stage<=STAGES then
   local mode=(stage-1)%6
   for step=1,11 do
@@ -1225,7 +1296,7 @@ MarketplaceService.ProcessReceipt=function(receipt)
  if p.Parent then
   supportSpend[p]=math.max(0,tonumber(result.supportSpend) or 0)
   p:SetAttribute("BossSkipCredits",tonumber(result.bossCredits) or 0)
-  message(p,"Boss skip credit saved! Redeem at floor 61.")
+  message(p,"Boss skip credit saved! Redeem at floor 200.")
  end
  return Enum.ProductPurchaseDecision.PurchaseGranted
 end
@@ -1236,7 +1307,7 @@ redeemBoss.OnServerEvent:Connect(function(p)
   if st and st.Value==STAGES and p:GetAttribute("StudioAllPasses") and not prison[p] then
    raceEligible[p]=false;raceStarted[p]=nil;st.Value=STAGES+1;teleport(p,STAGES+1)
    message(p,"STUDIO ONLY: boss skip simulated. No Robux spent.")
-  else message(p,"Studio boss skip: enable test passes and go to floor 61.") end
+  else message(p,"Studio boss skip: enable test passes and go to floor 200.") end
   return
  end
  if not liveData(p) or prison[p] then return end
@@ -1252,7 +1323,7 @@ redeemBoss.OnServerEvent:Connect(function(p)
    granted=false
    if type(old)~="table" or (tonumber(old.bossCredits) or 0)<1 then return nil end
    old.bossCredits-=1
-   old.stage=STAGES+1;old.coins=coin.Value;old.wins=wins.Value
+   old.stage=STAGES+1;old.courseLength=STAGES;old.coins=coin.Value;old.wins=wins.Value
    granted=true;return old
   end)
  end)
@@ -1288,10 +1359,12 @@ local function initializePlayer(player)
  local wins=Instance.new("IntValue");wins.Name="Wins";wins.Parent=leaderstats
  local ok,data=pcall(function()return SAVE_STORE:GetAsync(tostring(player.UserId))end)
  if ok and type(data)=="table" then
-  stage.Value=savedFloor(tonumber(data.stage) or 1)
+  local oldStage=tonumber(data.stage) or 1
+  if data.courseLength~=STAGES then oldStage=math.min(oldStage,61) end
+  stage.Value=savedFloor(oldStage)
   coin.Value=math.max(0,tonumber(data.coins) or 0)
   wins.Value=math.max(0,tonumber(data.wins) or 0)
-  player:SetAttribute("BestTimeMs",math.max(0,math.floor(tonumber(data.best) or 0)))
+  player:SetAttribute("BestTimeMs",data.courseLength==STAGES and math.max(0,math.floor(tonumber(data.best) or 0)) or 0)
  end
  local record=ok and type(data)=="table" and data or {}
  player:SetAttribute("EggMask",math.clamp(math.floor(tonumber(record.eggMask) or 0),0,63))
@@ -1351,7 +1424,7 @@ do
   local stage=stats and stats:FindFirstChild("Stage")
   if not stage or stage.Value>=STAGES+1 then return true end
   if root.Position.Y<30 then return true end
-  for floor=11,51,10 do
+  for floor=11,191,10 do
    if (root.Position-stagePos(floor)).Magnitude<12 then return true end
   end
   return false
@@ -1530,7 +1603,7 @@ do
   if math.abs(ix)>1 or math.abs(iz)>1 then
    local x,z=ix*47+rng:NextNumber(-6,6),iz*47+rng:NextNumber(-6,6)
    local h=rng:NextNumber(26,112);local w,d=rng:NextNumber(23,34),rng:NextNumber(23,34)
-   local top=-24;local y=top-h/2
+   local top=-138.5+h;local y=-138.5+h/2
    local col=Color3.fromRGB(rng:NextInteger(54,88),rng:NextInteger(67,99),rng:NextInteger(81,114))
    art("CityBuilding",Vector3.new(w,h,d),CFrame.new(x,y,z),col,Enum.Material.Concrete)
    art("GlassFacade",Vector3.new(w*.82,h*.86,.25),CFrame.new(x,y,z-d/2-.15),Color3.fromRGB(77,112,139),Enum.Material.Glass)
@@ -1539,7 +1612,7 @@ do
   end
  end end
  art("CityGround",Vector3.new(520,3,520),CFrame.new(0,-140,0),Color3.fromRGB(63,66,68),Enum.Material.Asphalt)
- for floor=1,61,2 do art("CoreCollar",Vector3.new(4.4,1,4.4),CFrame.new(0,stagePos(floor).Y,0),steel,Enum.Material.Metal) end
+ for floor=1,STAGES,2 do art("CoreCollar",Vector3.new(4.4,1,4.4),CFrame.new(0,stagePos(floor).Y,0),steel,Enum.Material.Metal) end
  local lobby=mapFolder:FindFirstChild("StartLobby")
  if lobby then
   local pos=lobby.Position
@@ -1561,7 +1634,7 @@ do
   if d>.01 then art("StructuralBrace",Vector3.new(width,width,d),CFrame.lookAt((a+b)/2,b),color,Enum.Material.Metal) end
  end
  -- Compact central steel truss, entirely inside the spiral's central void.
- for floor=1,61,3 do
+ for floor=1,STAGES,3 do
   local y=stagePos(floor).Y
   for side=-1,1,2 do
    beam(Vector3.new(side*2.5,y,-2.5),Vector3.new(side*2.5,y+30,2.5),.22,steel)
@@ -1583,7 +1656,7 @@ do
   end
  end
  -- Milestone floor identification plates, close-range only.
- for floor=1,51,10 do
+ for floor=1,191,10 do
   local marker=checkpoints[floor]
   if marker then
    local plate=art("FloorNumberPlate",Vector3.new(2.6,1.4,.12),marker.CFrame*CFrame.new(0,1.4,3.35),steel,Enum.Material.Metal)
@@ -1592,5 +1665,6 @@ do
   end
  end
 end
-events:SetAttribute("TowerVersion","2.6")
-print("TOWER OF TROLLS 2.6 SERVER READY")
+events:SetAttribute("FloorCount",STAGES)
+events:SetAttribute("TowerVersion","2.7")
+print("TOWER OF TROLLS 2.7 SERVER READY")

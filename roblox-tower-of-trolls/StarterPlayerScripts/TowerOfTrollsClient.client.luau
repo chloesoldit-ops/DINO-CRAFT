@@ -1,5 +1,5 @@
 --!nonstrict
--- TOWER OF TROLLS 2.6. Put in StarterPlayerScripts.
+-- TOWER OF TROLLS 2.7. Put in StarterPlayerScripts.
 -- Uses standard Roblox chat; no special commands.
 local Players=game:GetService("Players")
 local ReplicatedStorage=game:GetService("ReplicatedStorage")
@@ -120,8 +120,19 @@ stageNames[55]="Collapsing Nightmare"
 stageNames[7]="Moving Mayhem"
 stageNames[27]="Pulse Panic"
 stageNames[47]="Spinner Showdown"
+-- Distinct named layouts for every expansion floor, shared with the HUD.
+do
+ local districts={"Steelworks","Glass Heights","Storm Deck","Crane Yard","Reactor","Night Shift","Sky Foundry"}
+ local trials={"Needle Chain","Moving Ledges","Balance Beams","Ghost Fork","Offset Pillars","Laser Crossing","Zigzag","Collapse Run","Wall Weave","Spinner Island","Staggered Steps","Narrow Arc","Switchback","Twin Ledges","Pulse Deck","Long Jump","Stepping Stones","Broken Bridge","Precision Spiral","Last Edge"}
+ for floor=61,199 do
+  local district=math.min(7,math.floor((floor-61)/20)+1)
+  local trial=(floor-61)%20+1
+  stageNames[floor]=districts[district].." / "..trials[trial]
+ end
+ stageNames[200]="FINAL BOSS: THE IMPOSSIBLE EXAM"
+end
 local stageHints={}
-for i=1,61 do stageHints[i]="Good luck." end
+for i=1,200 do stageHints[i]="Good luck." end
 local function button(name:string,txt:string,pos:UDim2,size:UDim2):TextButton
  local element=Instance.new("TextButton")
  element.Name=name;element.Text=txt;element.Position=pos;element.Size=size
@@ -133,10 +144,10 @@ local function button(name:string,txt:string,pos:UDim2,size:UDim2):TextButton
  return element
 end
 
-local banner=label("GameTitle","😂 TOWER OF TROLLS 2.6",UDim2.new(.5,-135,0,7),UDim2.fromOffset(270,28),15)
+local banner=label("GameTitle","😂 TOWER OF TROLLS 2.7",UDim2.new(.5,-135,0,7),UDim2.fromOffset(270,28),15)
 banner.BackgroundColor3=Color3.fromRGB(91,44,159)
 stylePanel(banner,Color3.fromRGB(94,48,204),Color3.fromRGB(211,68,173))
-local progress=label("Progress","Floor 1 / 61",UDim2.new(.5,-90,0,39),UDim2.fromOffset(180,28),15)
+local progress=label("Progress","Floor 1 / 200",UDim2.new(.5,-90,0,39),UDim2.fromOffset(180,28),15)
 stylePanel(progress,Color3.fromRGB(41,74,168),Color3.fromRGB(34,138,190))
 local currency=label("Currency","🪙 Coins: 0   🏆 Wins: 0",UDim2.new(0,13,0,63),UDim2.fromOffset(226,36),14)
 local timer=label("RaceTimer","⏱️ 00:00.0   🥇 BEST —",UDim2.new(1,-208,0,8),UDim2.fromOffset(196,28),12)
@@ -235,7 +246,7 @@ local passes=rawCatalog and rawCatalog.passes or {}
 local products=rawCatalog and rawCatalog.products or {}
 local offers={
  {"Slap Glove","slap","pass","Knock a nearby player backwards. 12-second cooldown; safe zones and victim protection."},
- {"FINAL BOSS SKIP","skip_boss","product","One credit: finish Floor 61 without an earned win."},
+ {"FINAL BOSS SKIP","skip_boss","product","One credit: finish Floor 200 without an earned win."},
  {"Speed Coil","speed","pass","Toggle +50% running speed."},
  {"Gravity Coil","gravity","pass","Toggle +30% jump power."},
  {"Fusion Coil","fusion","pass","Toggle both coil abilities together."},
@@ -298,8 +309,8 @@ local function row(titleText:string,key:string,kind:string,detail:string)
    if key=="skip_boss" then
     local stats=player:FindFirstChild("leaderstats")
     local stage=stats and stats:FindFirstChild("Stage")
-    if not stage or stage.Value~=61 or player:GetAttribute("TrollPrison") or not player:GetAttribute("TowerDataReady") then
-     notification.Text="Boss skip is available at floor 61 when saving is online."
+    if not stage or stage.Value~=200 or player:GetAttribute("TrollPrison") or not player:GetAttribute("TowerDataReady") then
+     notification.Text="Boss skip is available at floor 200 when saving is online."
      notification.Visible=true
      task.delay(3,function() notification.Visible=false end)
      return
@@ -311,13 +322,14 @@ local function row(titleText:string,key:string,kind:string,detail:string)
    if key=="skip_1" or key=="skip_3" then
     local stats=player:FindFirstChild("leaderstats")
     local stage=stats and stats:FindFirstChild("Stage")
-    if not stage or stage.Value>=51 then
-     notification.Text="No checkpoint skips available beyond floor 51."
+    if not stage or stage.Value>=191 then
+     notification.Text="No checkpoint skips available beyond floor 191."
      notification.Visible=true
      task.delay(3,function() notification.Visible=false end)
      return
     end
    end
+   if studio or not rawCatalog or rawCatalog.live~=true then return end
    local success=pcall(function()
     if kind=="pass" then
      MarketplaceService:PromptGamePassPurchase(player,id)
@@ -407,7 +419,7 @@ local function updateTimer()
  local best=player:GetAttribute("BestTimeMs") or 0
  local stageStats=player:FindFirstChild("leaderstats")
  local stageValue=stageStats and stageStats:FindFirstChild("Stage")
- local finished=stageValue and stageValue:IsA("IntValue") and stageValue.Value>61
+ local finished=stageValue and stageValue:IsA("IntValue") and stageValue.Value>200
  local current=0
  if finished and type(lastTime)=="number" and lastTime>0 then
   current=lastTime
@@ -427,15 +439,15 @@ if stats then
  local wins=stats:WaitForChild("Wins",20)
  local function update()
   if stage and stage:IsA("IntValue") then
-   progress.Text=stage.Value>61 and "🏆 ALL 61 FLOORS COMPLETE!" or ("☁️ Floor "..stage.Value.." / 61")
-   replayButton.Visible=stage.Value>61
-   bossShopButton.Visible=stage.Value==61
-   local index=math.clamp(stage.Value,1,61)
-   stageTitle.Text=stage.Value>61 and "🏆 CHAMPION · COURSE COMPLETE" or
+   progress.Text=stage.Value>200 and "🏆 ALL 200 FLOORS COMPLETE!" or ("☁️ Floor "..stage.Value.." / 200")
+   replayButton.Visible=stage.Value>200
+   bossShopButton.Visible=stage.Value==200
+   local index=math.clamp(stage.Value,1,200)
+   stageTitle.Text=stage.Value>200 and "🏆 CHAMPION · COURSE COMPLETE" or
     ("FLOOR "..index.." · "..string.upper(stageNames[index]))
-   instructions.Text=stage.Value>61 and "Replay for a new record!" or
-    (index>=51 and "Saved floor: 51 | Next: FINISH (no more checkpoints)" or ("Saved floor: "..(1+math.floor((index-1)/10)*10).." | Next: "..(11+math.floor((index-1)/10)*10)))
-   local fraction=math.clamp((stage.Value-1)/61,0,1)
+   instructions.Text=stage.Value>200 and "Replay for a new record!" or
+    (index>=191 and "Saved floor: 191 | Next: FINISH (no more checkpoints)" or ("Saved floor: "..(1+math.floor((index-1)/10)*10).." | Next: "..(11+math.floor((index-1)/10)*10)))
+   local fraction=math.clamp((stage.Value-1)/200,0,1)
    TweenService:Create(progressFill,TweenInfo.new(.25),{Size=UDim2.fromScale(fraction,1)}):Play()
   end
   currency.Text="🪙 Coins: "..(coins and tostring(coins.Value) or "0").."    🏆 Wins: "..(wins and tostring(wins.Value) or "0")
@@ -481,7 +493,7 @@ updatePrison()
 if studio then
  local test=events:WaitForChild("StudioTestFloor",10)
  if test then
-  local testBox=Instance.new("TextBox");testBox.Size=UDim2.fromOffset(100,35);testBox.Position=UDim2.new(1,-220,1,-50);testBox.Text="61";testBox.PlaceholderText="Floor 1-61";testBox.BackgroundColor3=Color3.fromRGB(35,40,65);testBox.TextColor3=Color3.new(1,1,1);testBox.TextSize=18;testBox.Parent=gui
+  local testBox=Instance.new("TextBox");testBox.Size=UDim2.fromOffset(100,35);testBox.Position=UDim2.new(1,-220,1,-50);testBox.Text="200";testBox.PlaceholderText="Floor 1-200";testBox.BackgroundColor3=Color3.fromRGB(35,40,65);testBox.TextColor3=Color3.new(1,1,1);testBox.TextSize=18;testBox.Parent=gui
   local go=button("StudioGo","TEST GO",UDim2.new(1,-112,1,-50),UDim2.fromOffset(100,35))
   go.Activated:Connect(function() local n=tonumber(testBox.Text);if n then test:FireServer(n) end end)
  end
@@ -604,7 +616,7 @@ do
   if obj:IsA("TextButton") and obj.Name~="SlapAction" then obj.BackgroundColor3=Color3.fromRGB(43,53,66)
   elseif obj:IsA("TextLabel") and obj.Name~="Notification" then obj.BackgroundColor3=Color3.fromRGB(29,37,47);obj.TextColor3=Color3.fromRGB(240,242,245) end
  end
- banner.Text="TOWER OF TROLLS | HIGH RISE 2.6"
+ banner.Text="TOWER OF TROLLS | EXPEDITION 2.7"
 end
 -- Optional local performance mode. Does not change collisions or hazards.
 do
@@ -623,4 +635,4 @@ do
  end
  b.Activated:Connect(function() high=not high;apply() end)
 end
-print("TOWER OF TROLLS 2.6 CLIENT READY")
+print("TOWER OF TROLLS 2.7 CLIENT READY")
