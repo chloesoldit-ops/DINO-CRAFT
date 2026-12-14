@@ -1,5 +1,5 @@
 --!nonstrict
--- TOWER OF TROLLS 2.4. Put in StarterPlayerScripts.
+-- TOWER OF TROLLS 2.5. Put in StarterPlayerScripts.
 -- Uses standard Roblox chat; no special commands.
 local Players=game:GetService("Players")
 local ReplicatedStorage=game:GetService("ReplicatedStorage")
@@ -133,7 +133,7 @@ local function button(name:string,txt:string,pos:UDim2,size:UDim2):TextButton
  return element
 end
 
-local banner=label("GameTitle","😂 TOWER OF TROLLS 2.4",UDim2.new(.5,-135,0,7),UDim2.fromOffset(270,28),15)
+local banner=label("GameTitle","😂 TOWER OF TROLLS 2.5",UDim2.new(.5,-135,0,7),UDim2.fromOffset(270,28),15)
 banner.BackgroundColor3=Color3.fromRGB(91,44,159)
 stylePanel(banner,Color3.fromRGB(94,48,204),Color3.fromRGB(211,68,173))
 local progress=label("Progress","Floor 1 / 61",UDim2.new(.5,-90,0,39),UDim2.fromOffset(180,28),15)
@@ -599,4 +599,11 @@ do
   end)
  end
 end
-print("TOWER OF TROLLS 2.4 CLIENT READY")
+do
+ for _,obj in ipairs(gui:GetChildren()) do
+  if obj:IsA("TextButton") and obj.Name~="SlapAction" then obj.BackgroundColor3=Color3.fromRGB(43,53,66)
+  elseif obj:IsA("TextLabel") and obj.Name~="Notification" then obj.BackgroundColor3=Color3.fromRGB(29,37,47);obj.TextColor3=Color3.fromRGB(240,242,245) end
+ end
+ banner.Text="TOWER OF TROLLS | SKYLINE 2.5"
+end
+print("TOWER OF TROLLS 2.5 CLIENT READY")

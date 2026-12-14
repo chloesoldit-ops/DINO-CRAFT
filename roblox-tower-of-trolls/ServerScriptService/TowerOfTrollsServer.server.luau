@@ -1,5 +1,5 @@
 --!nonstrict
--- TOWER OF TROLLS 2.4 — Egg Hunt
+-- TOWER OF TROLLS 2.5 — Skyline
 -- Put this Script in ServerScriptService. No models or command setup required.
 local Players=game:GetService("Players")
 local MarketplaceService=game:GetService("MarketplaceService")
@@ -59,7 +59,7 @@ local SAVE_STORE=if storeOkay then realStore else {
   return temporaryRecords[key]
  end
 }
-if studio then print("Tower 2.4: Studio memory-only test mode.") elseif not storeOkay then warn("Tower data unavailable; purchases and saves disabled.") end
+if studio then print("Tower 2.5: Studio memory-only test mode.") elseif not storeOkay then warn("Tower data unavailable; purchases and saves disabled.") end
 -- Purchases are stored in the same player record as progression for atomic grants.
 local checkpoints={}
 local touchCooldown={}
@@ -322,22 +322,32 @@ end
 -- Every obstacle section has a path with ~8-9 stud forward hops.
 local Lighting=game:GetService("Lighting")
 local TweenService=game:GetService("TweenService")
-Lighting.ClockTime=14.2
-Lighting.Brightness=3
-Lighting.Ambient=Color3.fromRGB(175,183,240)
-Lighting.OutdoorAmbient=Color3.fromRGB(187,205,255)
-Lighting.EnvironmentDiffuseScale=.8
-Lighting.EnvironmentSpecularScale=.7
+Lighting.ClockTime=17.35
+Lighting.Brightness=2.2
+Lighting.GlobalShadows=true
+Lighting.ShadowSoftness=.3
+Lighting.Ambient=Color3.fromRGB(88,92,108)
+Lighting.OutdoorAmbient=Color3.fromRGB(142,150,166)
+Lighting.EnvironmentDiffuseScale=.65
+Lighting.EnvironmentSpecularScale=.9
+Lighting.ExposureCompensation=-.05
+Lighting.GeographicLatitude=35
 local atmosphere=Lighting:FindFirstChild("RainbowAtmosphere") or Instance.new("Atmosphere")
 atmosphere.Name="RainbowAtmosphere"
-atmosphere.Density=.27
+atmosphere.Density=.34
 atmosphere.Offset=.1
-atmosphere.Color=Color3.fromRGB(210,233,255)
-atmosphere.Decay=Color3.fromRGB(150,169,238)
+atmosphere.Color=Color3.fromRGB(206,216,230)
+atmosphere.Decay=Color3.fromRGB(194,137,97)
 atmosphere.Parent=Lighting
 local bloom=Lighting:FindFirstChild("RainbowBloom") or Instance.new("BloomEffect")
 bloom.Name="RainbowBloom"
-bloom.Intensity=.33;bloom.Size=20;bloom.Threshold=1.4
+bloom.Intensity=.12;bloom.Size=20;bloom.Threshold=2.2
+local grade=Lighting:FindFirstChild("SkylineGrade") or Instance.new("ColorCorrectionEffect")
+grade.Name="SkylineGrade";grade.Contrast=.08;grade.Saturation=-.14;grade.TintColor=Color3.fromRGB(255,245,231);grade.Parent=Lighting
+local rays=Lighting:FindFirstChild("SkylineSunRays") or Instance.new("SunRaysEffect")
+rays.Name="SkylineSunRays";rays.Intensity=.035;rays.Spread=.75;rays.Parent=Lighting
+local clouds=workspace.Terrain:FindFirstChild("SkylineClouds") or Instance.new("Clouds")
+clouds.Name="SkylineClouds";clouds.Cover=.28;clouds.Density=.35;clouds.Color=Color3.fromRGB(230,228,223);clouds.Parent=workspace.Terrain
 bloom.Parent=Lighting
 local oldBaseplate=workspace:FindFirstChild("Baseplate")
 if oldBaseplate and oldBaseplate:IsA("BasePart") then
@@ -1488,5 +1498,55 @@ do
   return {wins=ranks,spending=spending,own=supportSpend[player] or 0,shared=supportOptIn[player]==true}
  end
 end
-events:SetAttribute("TowerVersion","2.4")
-print("TOWER OF TROLLS 2.4 SERVER READY")
+-- Skyline art pass: all added geometry is noninteractive.
+do
+ local visual=Instance.new("Folder");visual.Name="SkylineDecor";visual.Parent=mapFolder
+ local function art(name,size,cf,color,material)
+  local p=Instance.new("Part");p.Name=name;p.Size=size;p.CFrame=cf;p.Color=color;p.Material=material;p.Anchored=true;p.CanCollide=false;p.CanTouch=false;p.CanQuery=false;p.CastShadow=false;p.TopSurface=Enum.SurfaceType.Smooth;p.BottomSurface=Enum.SurfaceType.Smooth;p.Parent=visual;return p
+ end
+ local steel=Color3.fromRGB(91,100,110)
+ local concrete=Color3.fromRGB(151,148,141)
+ local amber=Color3.fromRGB(222,159,50)
+ local rng=Random.new(25061)
+ for _,part in ipairs(mapFolder:GetDescendants()) do
+  if part:IsA("BasePart") then
+   local n=part.Name
+   if n:match("^RainbowPlatform_") or n:match("^Gauntlet_") or n:match("^Needle_") or n:match("^BossNeedle") or n:match("^BossLastNeedle") or n=="FakeFloor" or n:match("^FakeRest_") then
+    part.Material=Enum.Material.DiamondPlate;part.Color=steel:Lerp(part.Color,.25)
+   elseif n:match("^FloorMarker_") or n=="StartLobby" then
+    part.Material=Enum.Material.Concrete;part.Color=concrete
+   elseif n:match("^Checkpoint_") then
+    part.Material=Enum.Material.Metal;part.Color=Color3.fromRGB(60,125,102)
+    for j=-1,1,2 do art("CheckpointEdge",Vector3.new(6.8,.07,.18),part.CFrame*CFrame.new(0,part.Size.Y/2+.025,j*3.3),amber,Enum.Material.SmoothPlastic) end
+   elseif n:find("Wall",1,true) and not n:find("Prison",1,true) then
+    part.Material=Enum.Material.Concrete;part.Color=concrete:Lerp(part.Color,.2)
+   elseif n:match("^Coin_") then
+    part.Material=Enum.Material.Metal;part.Color=Color3.fromRGB(234,177,55)
+   elseif n=="TowerSpine" then part.Material=Enum.Material.Metal;part.Color=steel;part.Transparency=0
+   end
+  end
+ end
+ for ix=-4,4 do for iz=-4,4 do
+  if math.abs(ix)>1 or math.abs(iz)>1 then
+   local x,z=ix*47+rng:NextNumber(-6,6),iz*47+rng:NextNumber(-6,6)
+   local h=rng:NextNumber(26,112);local w,d=rng:NextNumber(23,34),rng:NextNumber(23,34)
+   local top=-24;local y=top-h/2
+   local col=Color3.fromRGB(rng:NextInteger(54,88),rng:NextInteger(67,99),rng:NextInteger(81,114))
+   art("CityBuilding",Vector3.new(w,h,d),CFrame.new(x,y,z),col,Enum.Material.Concrete)
+   art("GlassFacade",Vector3.new(w*.82,h*.86,.25),CFrame.new(x,y,z-d/2-.15),Color3.fromRGB(77,112,139),Enum.Material.Glass)
+   art("GlassFacade",Vector3.new(.25,h*.86,d*.82),CFrame.new(x+w/2+.15,y,z),Color3.fromRGB(93,126,150),Enum.Material.Glass)
+   art("RoofCap",Vector3.new(w+1,1,d+1),CFrame.new(x,top,z),steel,Enum.Material.Metal)
+  end
+ end end
+ art("CityGround",Vector3.new(520,3,520),CFrame.new(0,-140,0),Color3.fromRGB(63,66,68),Enum.Material.Asphalt)
+ for floor=1,61,2 do art("CoreCollar",Vector3.new(4.4,1,4.4),CFrame.new(0,stagePos(floor).Y,0),steel,Enum.Material.Metal) end
+ local lobby=mapFolder:FindFirstChild("StartLobby")
+ if lobby then
+  local pos=lobby.Position
+  for i=-6,6,3 do art("SafetyPost",Vector3.new(.18,2.4,.18),CFrame.new(pos+Vector3.new(7.6,1.85,i)),amber,Enum.Material.Metal) end
+  art("SafetyRail",Vector3.new(.18,.18,12),CFrame.new(pos+Vector3.new(7.6,2.9,0)),steel,Enum.Material.Metal)
+  for i=1,3 do art("EquipmentCase",Vector3.new(1.7,1.1,1.3),CFrame.new(pos+Vector3.new(5.7,1.25,-5+(i-1)*1.6)),Color3.fromRGB(83,91,77),Enum.Material.Metal) end
+ end
+end
+events:SetAttribute("TowerVersion","2.5")
+print("TOWER OF TROLLS 2.5 SERVER READY")
