@@ -12,7 +12,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
-<title>DinoCraft 4.9 — Friends & Connection Upgrade</title>
+<title>DinoCraft 5.0 — Primal Rush</title>
 <meta name="author" content="DinoCraft Project">
 <meta name="copyright" content="© 2026 DinoCraft Project. Original work: all rights reserved. Third-party licenses apply.">
 <meta name="description" content="DinoCraft — original browser-based dinosaur block adventure. Official game release.">
@@ -437,9 +437,15 @@ html.playing #dcBuildStamp{display:block}
 #dcMpLaunch:hover{transform:translateX(-50%) scale(1.03)}
 #dcMpStatusNote{font-size:11px;color:#a6dcfa;margin-top:8px;line-height:1.4}
 @media(max-width:650px){#dcMpLaunch{top:auto;right:auto;left:50%;bottom:calc(148px + env(safe-area-inset-bottom));font-size:12px;min-width:142px}#dcMpTitle,#dcMpWorld,#dcMpPause{font-size:13px;padding:11px 13px}}
+</style><style id="primal-rush">
+#title{background:radial-gradient(ellipse at 67% 22%,#6c8155 0%,#233d38 38%,#0b1b20 78%)!important}
+#title:before{background:radial-gradient(ellipse at 76% 14%,#e7c88e55,transparent 36%),radial-gradient(ellipse at 25% 93%,#425d365f,transparent 44%)!important;animation:none!important}
+#title h1{background:linear-gradient(180deg,#f5e6b6,#d6b66a 50%,#9eac76)!important;background-clip:text!important;-webkit-background-clip:text!important;filter:drop-shadow(0 7px 12px #0b1612)!important}
+#title .cta{color:#efffe1!important;background:#254d32!important;border-color:#a8da80!important;box-shadow:0 8px 30px #102b1caa!important}
+#title p{letter-spacing:2px!important;color:#c6d6a7!important}
 </style></head>
 <body>
-<div id="dcBuildStamp" aria-hidden="true">🦖 DINOCRAFT 4.9 · © 2026</div>
+<div id="dcBuildStamp" aria-hidden="true">🦖 DINOCRAFT 5.0 · © 2026</div>
 <div id="dcUnofficialNotice" style="display:none" role="status">
  <strong>⚠️ UNVERIFIED DINOCRAFT COPY</strong>
  <span>For the official version, use the verified game link.</span>
@@ -475,7 +481,7 @@ html.playing #dcBuildStamp{display:block}
 <div id="dcMpPanel" role="dialog" aria-modal="true" aria-label="Online multiplayer">
  <div id="dcMpCard">
   <button id="dcMpClose" type="button" aria-label="Close multiplayer menu">✕</button>
-  <h2 style="font-size:23px;color:#b5fcef;margin:4px 0 7px">🌐 DINOCRAFT ONLINE 4.9</h2>
+  <h2 style="font-size:23px;color:#b5fcef;margin:4px 0 7px">🌐 DINOCRAFT ONLINE 5.0</h2>
   <p style="font-size:12px;line-height:1.5;color:#c0dbeb;margin-bottom:15px">Start Survival or PvP first. Then create a private room or join with a friend's code. Requires a separate multiplayer server.</p>
   <label for="dcMpServer">Multiplayer WebSocket server (wss://...)</label><input id="dcMpServer" placeholder="wss://your-server.example/ws" autocomplete="off" spellcheck="false">
   <label for="dcMpName">Your nickname (not your real name)</label><input id="dcMpName" maxlength="18" value="Explorer" autocomplete="off">
@@ -496,6 +502,7 @@ html.playing #dcBuildStamp{display:block}
    <h3>⚙️ GAME SETTINGS</h3>
    <label class="pauseRow" for="controlModeSelect"><span>Controls Mode<small>Change anytime · Mobile or keyboard &amp; mouse</small></span><select id="controlModeSelect"><option value="auto">🤖 Automatic</option><option value="touch">📱 Mobile / Touch</option><option value="desktop">💻 Computer / Mouse</option></select></label>
    <label class="pauseRow" for="graphicsSelect"><span>Graphics quality<small>Low = faster on older phones</small></span><select id="graphicsSelect"><option value="low">⚡ Low</option><option value="medium">⚖️ Balanced</option><option value="high">✨ High</option><option value="ultra">💎 Ultra (fast PC)</option></select></label>
+   <label class="pauseRow" for="paceSelect"><span>Game pace<small>Primal Rush = more action, faster movement</small></span><select id="paceSelect"><option value="rush">🦖 Primal Rush</option><option value="classic">🌿 Classic</option></select></label>
    <label class="pauseRow" for="mouseSpeed"><span>Mouse look speed<small id="mouseSpeedText">1.0×</small></span><input id="mouseSpeed" type="range" min="0.5" max="2" step="0.1"/></label>
    <label class="pauseRow" for="touchSpeed"><span>Touch look speed<small id="touchSpeedText">1.0×</small></span><input id="touchSpeed" type="range" min="0.5" max="2" step="0.1"/></label>
    <label class="pauseRow" for="fpsCheck"><span>FPS counter<small>See how smooth the game runs</small></span><input id="fpsCheck" type="checkbox"/></label>
@@ -672,7 +679,7 @@ html.playing #dcBuildStamp{display:block}
 </div>
 <div id="title">
   <h1>DINOCRAFT</h1>
-  <p>4.9 · FRIENDS & CONNECTION UPGRADE · SIX WORLDS</p>
+  <p>5.0 · PRIMAL RUSH · SIX WORLDS</p>
   <button type="button" id="dcMpTitle">🌐 MULTIPLAYER — PLAY WITH FRIENDS</button>
   <button id="titlePlayerName" type="button">👤 Choose your username</button>
   <div id="dcTitleControls">
@@ -686,7 +693,7 @@ html.playing #dcBuildStamp{display:block}
   <button id="d42-slot" type="button" aria-label="Change Survival world save slot">🌍 Survival Save: <span id="d42-slot-label">Original World</span> · Switch</button>
   <div class="d42-slot-help">Three separate saves: Original, Paradise and Dino Expedition. Switch here before playing.</div>
   <div class="cta">▶ CLICK TO PLAY ◀</div>
-  <div class="sub">Six Worlds · DinoCoins · Dinosaurs · Epic Bosses · Mobile + PC<br>🔐 Creative access requires a code · Press I or C to unlock</div>
+  <div class="sub">Six Worlds · Realistic Dinosaurs · Rapid Arena Waves · Mobile + PC<br>🔐 Creative access requires a code · Press I or C to unlock</div>
   <button id="dcTitleOwnership" class="dcRulesButton" type="button">🛡️ Official Game · Copyright Rules</button>
   <div class="dcTitleRights">© 2026 DinoCraft Project · Original work — All rights reserved</div>
 </div>
@@ -739,11 +746,11 @@ const TX = {};
 TX.grassTop = makeTex((c,s)=>{
   for(let y=0;y<s;y++)for(let x=0;x<s;x++){
     const t = (Math.sin(x*0.4) + Math.cos(y*0.3)) * 0.5 + 0.5;
-    px(c, x, y, 1, 1, 92 + t*30, 182 + t*25, 62 + t*20);
+    px(c, x, y, 1, 1, 70 + t*38, 122 + t*37, 47 + t*25);
   }
-  for(let i=0;i<80;i++) px(c,Math.random()*s|0,Math.random()*s|0,2,2,68,152,46);
-  for(let i=0;i<100;i++) px(c,Math.random()*s|0,Math.random()*s|0,1,1,130,215,95);
-  for(let i=0;i<70;i++) px(c,Math.random()*s|0,Math.random()*s|0,1,1,175,240,135);
+  for(let i=0;i<80;i++) px(c,Math.random()*s|0,Math.random()*s|0,2,2,55,102,37);
+  for(let i=0;i<100;i++) px(c,Math.random()*s|0,Math.random()*s|0,1,1,117,165,64);
+  for(let i=0;i<70;i++) px(c,Math.random()*s|0,Math.random()*s|0,1,1,153,181,84);
 });
 TX.dirt = makeTex((c,s)=>{
   noise(c,s,138,100,62,38);
@@ -755,12 +762,12 @@ TX.grassSide = makeTex((c,s)=>{
   const stripH = Math.floor(s * 0.25);
   for(let y=0;y<stripH;y++)for(let x=0;x<s;x++){
     const d = Math.random()*44-22, t = y / stripH;
-    px(c, x, y, 1, 1, (95+d)*(1-t) + (138+d)*t, (185+d)*(1-t) + (100+d)*t, (68+d)*(1-t) + (62+d)*t);
+    px(c, x, y, 1, 1, (86+d)*(1-t) + (127+d)*t, (145+d)*(1-t) + (94+d)*t, (56+d)*(1-t) + (62+d)*t);
   }
-  for(let x=0;x<s;x++) if(Math.random()<0.7) px(c,x,0,1,1,165,235,120);
+  for(let x=0;x<s;x++) if(Math.random()<0.7) px(c,x,0,1,1,139,178,92);
   for(let x=0;x<s;x++) if(Math.random()<0.85){
     const len = 1 + (Math.random()*4|0);
-    for(let j=0;j<len;j++){ const d = Math.random()*30-15; px(c,x,stripH+j,1,1,92+d,178+d,66+d); }
+    for(let j=0;j<len;j++){ const d = Math.random()*30-15; px(c,x,stripH+j,1,1,76+d,139+d,50+d); }
   }
 });
 TX.stone = makeTex((c,s)=>{
@@ -844,12 +851,12 @@ TX.sand = makeTex((c,s)=>{
   for(let i=0;i<90;i++) px(c,Math.random()*s|0,Math.random()*s|0,1,1,252,232,175);
 });
 TX.water = makeTex((c,s)=>{
-  noise(c,s,52,126,214,18);
+  noise(c,s,42,103,130,15);
   for(let y=0;y<s;y+=5){
     const offset = Math.sin(y*0.6)*3;
     for(let x=0;x<s;x++){
       const wave = Math.sin(x*0.4 + y*0.3 + offset) * 0.5 + 0.5;
-      px(c, x, y, 1, 1, 80 + wave*70, 155 + wave*55, 230 + wave*25);
+      px(c, x, y, 1, 1, 61+wave*39, 120+wave*42, 148+wave*35);
     }
   }
 });
@@ -1180,16 +1187,17 @@ let worldMode = 'survival';
 /* 3.2: Graphics/preferences stored separately from worlds and inventory. */
 const DINO_SETTINGS_KEY='dinocraft_settings_3_2';
 const isTouchForGraphics='ontouchstart' in window || navigator.maxTouchPoints>0;
-function defaultDinoSettings(){return {graphics:isTouchForGraphics?'low':'medium',mouse:1,touch:1,fps:false,controls:'auto'};}
+function defaultDinoSettings(){return {graphics:isTouchForGraphics?'low':'medium',mouse:1,touch:1,fps:false,controls:'auto',pace:'rush'};}
 function cleanDinoSettings(v){
  const base=defaultDinoSettings(),n=x=>Number.isFinite(+x)?Math.round(Math.min(2,Math.max(.5,+x))*10)/10:1;
  return v&&typeof v==='object'?{
   graphics:['low','medium','high','ultra'].includes(v.graphics)?v.graphics:base.graphics,
-  mouse:n(v.mouse),touch:n(v.touch),fps:v.fps===true,controls:['auto','touch','desktop'].includes(v.controls)?v.controls:'auto'
+  pace:v.pace==='classic'?'classic':'rush',mouse:n(v.mouse),touch:n(v.touch),fps:v.fps===true,controls:['auto','touch','desktop'].includes(v.controls)?v.controls:'auto'
  }:base;
 }
 let dinoSettings=defaultDinoSettings();
 try{dinoSettings=cleanDinoSettings(JSON.parse(localStorage.getItem(DINO_SETTINGS_KEY)||'null'));}catch(e){}
+function isPrimalRush(){return dinoSettings.pace!=='classic';}
 function dinoPixelRatio(){return Math.min(window.devicePixelRatio||1,{low:1,medium:1.3,high:1.75,ultra:2}[dinoSettings.graphics]);}
 function saveDinoSettings(){try{localStorage.setItem(DINO_SETTINGS_KEY,JSON.stringify(dinoSettings));}catch(e){}}
 
@@ -1270,6 +1278,7 @@ function riverFactor(x,z){
 
 /* ===== WORLD GENERATION ===== */
 function generateSurvivalWorld(){
+  world.fill(B.AIR);
   for(let x=0;x<WORLD_SIZE;x++)for(let z=0;z<WORLD_SIZE;z++){
     let h = terrainH(x,z);
     const river = riverFactor(x,z);
@@ -1821,35 +1830,44 @@ function generatePvPWorld(){
 const blockGeo = new THREE.BoxGeometry(1,1,1);
 const meshes = {};
 const dirtyTypes = new Set();
-function buildMesh(type){
-  const info = BLOCKS[type];
-  if(!info) return;
-  const isLeaf = info.leaf;
-  const positions = [];
-  for(let x=0;x<WORLD_SIZE;x++)for(let y=0;y<WORLD_HEIGHT;y++)for(let z=0;z<WORLD_SIZE;z++){
-    if(world[idx(x,y,z)] !== type) continue;
-    if(!info.glow && (isLeaf || !info.transparent)){
-      let hidden = true;
-      for(const [nx,ny,nz] of [[x+1,y,z],[x-1,y,z],[x,y+1,z],[x,y-1,z],[x,y,z+1],[x,y,z-1]]){
-        const nb = getBlock(nx,ny,nz);
-        const ni = BLOCKS[nb];
-        if(isLeaf && nb === B.LEAVES) continue;
-        if(ni && ni.solid && !ni.transparent) continue;
-        hidden = false; break;
-      }
-      if(hidden) continue;
-    }
-    positions.push([x,y,z]);
+const dcNeighbours=[[1,0,0],[-1,0,0],[0,1,0],[0,-1,0],[0,0,1],[0,0,-1]];
+function collectBlockPositions(types){
+ const result=new Map(types.filter(t=>BLOCKS[t]).map(t=>[t,[]]));
+ if(!result.size)return result;
+ for(let y=0;y<WORLD_HEIGHT;y++)for(let z=0;z<WORLD_SIZE;z++)for(let x=0;x<WORLD_SIZE;x++){
+  const type=world[idx(x,y,z)], list=result.get(type);
+  if(!list)continue;
+  const info=BLOCKS[type],isLeaf=info.leaf;
+  if(!info.glow&&(isLeaf||!info.transparent)){
+   let hidden=true;
+   for(const [dx,dy,dz] of dcNeighbours){
+    const nb=getBlock(x+dx,y+dy,z+dz),ni=BLOCKS[nb];
+    if((isLeaf&&nb===B.LEAVES)||(ni&&ni.solid&&!ni.transparent))continue;
+    hidden=false;break;
+   }
+   if(hidden)continue;
   }
-  if(meshes[type]){
-    scene.remove(meshes[type]);
-    meshes[type].geometry.dispose?.();
-    const mm = meshes[type].material;
-    if(Array.isArray(mm)) mm.forEach(m=>m.dispose());
-    else mm.dispose();
-    delete meshes[type];
+  list.push([x,y,z]);
+ }
+ return result;
+}
+function disposeWorldMesh(mesh){
+ if(!mesh)return;
+ scene.remove(mesh);mesh.dispose?.();
+ // blockGeo is shared by every block type; do not dispose it here.
+ const materials=Array.isArray(mesh.material)?mesh.material:[mesh.material];
+ for(const material of new Set(materials))material?.dispose();
+}
+function buildMesh(type,positions){
+ const info=BLOCKS[type];
+ if(!info)return;
+ const isLeaf=info.leaf;
+ if(!positions)positions=collectBlockPositions([type]).get(type)||[];
+  if(meshes[type]){disposeWorldMesh(meshes[type]);delete meshes[type];}
+  if(type===B.NETHER_PORTAL||type===B.END_PORTAL){
+    for(let i=portalLights.length-1;i>=0;i--)if(portalLights[i].userData.type===type){scene.remove(portalLights[i]);portalLights.splice(i,1);}
   }
-  if(positions.length === 0) return;
+  if(positions.length===0)return;
   const opts = {
     transparent: info.transparent && !isLeaf,
     alphaTest: isLeaf ? 0.5 : (info.transparent ? 0.15 : 0),
@@ -1881,7 +1899,8 @@ function buildMesh(type){
     mesh.setMatrixAt(i, dummy.matrix);
   }
   mesh.instanceMatrix.needsUpdate = true;
-  mesh.frustumCulled = false;
+  mesh.computeBoundingSphere();
+  mesh.frustumCulled = true;
   scene.add(mesh);
   meshes[type] = mesh;
   if(type === B.NETHER_PORTAL || type === B.END_PORTAL){
@@ -1897,31 +1916,86 @@ function buildMesh(type){
     portalLights.push(light);
   }
 }
-function buildAllMeshes(){ for(const typeStr in BLOCKS) buildMesh(parseInt(typeStr)); }
-function markDirty(type){ dirtyTypes.add(type); }
+function rebuildBlockTypes(types){
+ const positions=collectBlockPositions(types);
+ for(const [type,list] of positions)buildMesh(type,list);
+}
+function buildAllMeshes(){rebuildBlockTypes(Object.keys(BLOCKS).map(Number));}
+function markDirty(type){if(BLOCKS[type])dirtyTypes.add(type);}
+function markBlockChange(x,y,z,oldType,newType){
+ markDirty(oldType);markDirty(newType);
+ for(const [dx,dy,dz] of dcNeighbours)markDirty(getBlock(x+dx,y+dy,z+dz));
+}
 function flushDirty(){
-  if(dirtyTypes.size === 0) return;
-  const list = Array.from(dirtyTypes);
-  dirtyTypes.clear();
-  for(const t of list) buildMesh(t);
+ if(!dirtyTypes.size)return;
+ const list=Array.from(dirtyTypes);dirtyTypes.clear();
+ rebuildBlockTypes(list);
 }
 function clearAllMeshes(){
-  for(const typeStr in meshes){ const m = meshes[typeStr]; if(m) scene.remove(m); }
-  for(const k in meshes) delete meshes[k];
-  dirtyTypes.clear();
+ for(const k in meshes){disposeWorldMesh(meshes[k]);delete meshes[k];}
+ dirtyTypes.clear();
 }
 
 /* ===== DECORATIONS ===== */
 const decorMeshes = [];
-function buildDecorations(){
-  for(const m of decorMeshes){
-    scene.remove(m);
-    m.geometry.dispose?.();
-    if(m.material.map) m.material.map.dispose();
-    m.material.dispose();
+function clearDinoDecor(){
+ for(const mesh of decorMeshes){
+  scene.remove(mesh);mesh.dispose?.();mesh.geometry.dispose();
+  if(mesh.material.map)mesh.material.map.dispose();
+  mesh.material.dispose();
+ }
+ decorMeshes.length=0;
+}
+function dcWildernessScenery(){
+ if(worldMode!=='survival')return;
+ const rocks=[],ferns=[];
+ for(let x=3;x<WORLD_SIZE-3;x++)for(let z=3;z<WORLD_SIZE-3;z++){
+  const h=hash2(x*7+410,z*11-410);
+  if(h>.035&&h<.965)continue;
+  const base=Math.min(WORLD_HEIGHT-4,terrainH(x,z)+4);
+  for(let y=base;y>=Math.max(3,base-10);y--){
+   const b=getBlock(x,y,z);
+   if([B.GRASS,B.STONE,B.DIRT,50,34].includes(b)&&getBlock(x,y+1,z)===B.AIR&&getBlock(x,y+2,z)===B.AIR){
+    const pos=[x+.5,y+1,z+.5,hash2(x+7,z-8)];
+    if(h<.035)rocks.push(pos);else ferns.push(pos);
+    break;
+   }
   }
-  decorMeshes.length = 0;
+ }
+ const d=new THREE.Object3D();
+ const rockMesh=new THREE.InstancedMesh(new THREE.IcosahedronGeometry(1,0),new THREE.MeshLambertMaterial({color:0xffffff}),rocks.length);
+ for(let i=0;i<rocks.length;i++){
+  const [x,y,z,r]=rocks[i];const scale=.13+r*.26;
+  d.position.set(x,y+scale*.25,z);d.scale.set(scale*1.4,scale*.65,scale);d.rotation.set(.15,r*6.28,.1);d.updateMatrix();
+  rockMesh.setMatrixAt(i,d.matrix);rockMesh.setColorAt(i,new THREE.Color().setHSL(.10,.09,.28+r*.19));
+ }
+ const v=[];
+ for(let j=0;j<7;j++){
+  const a=j*Math.PI*2/7,dx=Math.cos(a),dz=Math.sin(a),sx=-dz,sz=dx;
+  for(let k=0;k<4;k++){
+   const t=k/4,end=t+.25;
+   const p=[dx*t*.48,Math.sin(t*2.2)*.48+.02,dz*t*.48];
+   const q=[dx*end*.48,Math.sin(end*2.2)*.48+.02,dz*end*.48],w=.11*Math.sin((t+.12)*Math.PI);
+   for(const sign of [-1,1]){
+    const side=[p[0]+sx*w*sign+dx*.08,p[1]+.045,p[2]+sz*w*sign+dz*.08];
+    v.push(...p,...q,...side);
+   }
+  }
+ }
+ const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.Float32BufferAttribute(v,3));geo.computeVertexNormals();
+ const fernMesh=new THREE.InstancedMesh(geo,new THREE.MeshLambertMaterial({color:0xffffff,side:THREE.DoubleSide}),ferns.length);
+ for(let i=0;i<ferns.length;i++){
+  const [x,y,z,r]=ferns[i];d.position.set(x,y,z);d.scale.setScalar(.58+r*.62);d.rotation.set(0,r*6.28,0);d.updateMatrix();
+  fernMesh.setMatrixAt(i,d.matrix);fernMesh.setColorAt(i,new THREE.Color().setHSL(.25+r*.045,.40,.22+r*.16));
+ }
+ for(const m of [rockMesh,fernMesh]){
+  m.instanceMatrix.needsUpdate=true;if(m.instanceColor)m.instanceColor.needsUpdate=true;m.computeBoundingSphere();scene.add(m);decorMeshes.push(m);
+ }
+}
+function buildDecorations(){
+  clearDinoDecor();
   if(worldMode === 'pvp'||worldMode==='pretty') return;
+  dcWildernessScenery();
   for(const colorStr in decor.flowers){
     const color = parseInt(colorStr);
     const positions = decor.flowers[colorStr];
@@ -2030,30 +2104,28 @@ function glowTex(inner, mid, outer){
 }
 const sunGlowTex = glowTex('rgba(255,255,220,1)','rgba(255,235,150,0.65)','rgba(255,150,50,0)');
 const moonGlowTex = glowTex('rgba(255,255,255,1)','rgba(200,220,255,0.55)','rgba(150,170,220,0)');
-const sunMesh = new THREE.Mesh(new THREE.BoxGeometry(9,9,0.5), new THREE.MeshBasicMaterial({color:0xffffcc}));
+const sunMesh = new THREE.Mesh(new THREE.SphereGeometry(5,20,12), new THREE.MeshBasicMaterial({color:0xffffcc}));
 scene.add(sunMesh);
 const sunGlow = new THREE.Sprite(new THREE.SpriteMaterial({map:sunGlowTex, transparent:true, blending:THREE.AdditiveBlending, depthWrite:false}));
 sunGlow.scale.set(55,55,1);
 scene.add(sunGlow);
-const moonMesh = new THREE.Mesh(new THREE.BoxGeometry(6,6,0.5), new THREE.MeshBasicMaterial({color:0xffeeee}));
+const moonMesh = new THREE.Mesh(new THREE.SphereGeometry(3.5,16,10), new THREE.MeshBasicMaterial({color:0xffeeee}));
 scene.add(moonMesh);
 const moonGlow = new THREE.Sprite(new THREE.SpriteMaterial({map:moonGlowTex, transparent:true, blending:THREE.AdditiveBlending, depthWrite:false}));
 moonGlow.scale.set(55,55,1);
 scene.add(moonGlow);
 const clouds = new THREE.Group();
+const dcCloudPuffs=new THREE.InstancedMesh(new THREE.SphereGeometry(1,12,8),new THREE.MeshLambertMaterial({color:0xf3f6ed}),96);
+const dcCloudDummy=new THREE.Object3D();
 for(let i=0;i<24;i++){
-  const cluster = new THREE.Group();
-  const puffs = 3 + Math.floor(Math.random()*4);
-  const baseW = 12 + Math.random()*20, baseD = 10 + Math.random()*16;
-  for(let p=0;p<puffs;p++){
-    const puff = new THREE.Mesh(new THREE.BoxGeometry(baseW*(0.5+Math.random()*0.5), 2+Math.random()*2, baseD*(0.5+Math.random()*0.5)),
-      new THREE.MeshLambertMaterial({color:0xffffff, transparent:true, opacity:0.9}));
-    puff.position.set((Math.random()-0.5)*baseW*0.6, 0, (Math.random()-0.5)*baseD*0.6);
-    cluster.add(puff);
-  }
-  cluster.position.set((Math.random()-0.5)*280, 66 + Math.random()*18, (Math.random()-0.5)*280);
-  clouds.add(cluster);
+ const cx=(Math.random()-.5)*280,cy=67+Math.random()*16,cz=(Math.random()-.5)*280;
+ for(let j=0;j<4;j++){
+  dcCloudDummy.position.set(cx+(j-1.5)*6,cy+Math.sin(j*1.8)*2,cz+(Math.random()-.5)*9);
+  dcCloudDummy.scale.set(8+Math.random()*7,2.2+Math.random()*2.9,5+Math.random()*7);
+  dcCloudDummy.updateMatrix();dcCloudPuffs.setMatrixAt(i*4+j,dcCloudDummy.matrix);
+ }
 }
+dcCloudPuffs.instanceMatrix.needsUpdate=true;dcCloudPuffs.computeBoundingSphere();clouds.add(dcCloudPuffs);
 scene.add(clouds);
 const auroraGroup = new THREE.Group();
 for(let i=0;i<6;i++){
@@ -2210,7 +2282,7 @@ function updateSky(dt){
   const dayF = worldMode==='end'?0:worldMode==='nether'?.2:worldMode==='pretty'?Math.max(.72,Math.sin(angle)):Math.max(0, Math.sin(angle));
   const nightF = worldMode==='pretty'?0:Math.max(0, -Math.sin(angle));
   lastNightF = nightF;
-  const skyTopDay = new THREE.Color(0x377fca), skyBotDay = new THREE.Color(0xcceaff);
+  const skyTopDay = new THREE.Color(0x326b9d), skyBotDay = new THREE.Color(0xd6e7df);
   const skyTopNight = new THREE.Color(0x1a2444), skyBotNight = new THREE.Color(0x2e3a5a);
   const sunsetTop = new THREE.Color(0x5c458c), sunsetBot = new THREE.Color(0xffb477);
   const dawnTop = new THREE.Color(0x4a3a6a), dawnBot = new THREE.Color(0xffaa77);
@@ -2243,18 +2315,18 @@ function updateSky(dt){
   skyUniforms.bottomColor.value.copy(botC);
   scene.fog.color.copy(worldMode==='pretty'?new THREE.Color(0xc7c2ff):botC);
   const visibilityBoost=dinoSettings.graphics==='ultra'?1.48:dinoSettings.graphics==='high'?1.23:1;
-  const fogNear = (worldMode==='pretty'?110:35 + dayF * 45)*visibilityBoost, fogFar = (worldMode==='pretty'?340:130 + dayF * 100)*visibilityBoost;
+  const fogNear = (worldMode==='pretty'?110:22 + dayF * 25)*visibilityBoost, fogFar = (worldMode==='pretty'?340:85 + dayF * 60)*visibilityBoost;
   const factor = (1 - rainIntensity * 0.35);
   scene.fog.near += (fogNear * factor - scene.fog.near) * 0.06;
   scene.fog.far += (fogFar * factor - scene.fog.far) * 0.06;
-  sun.intensity = worldMode==='pretty'?1.45:dayF * 1.18 + 0.09;
+  sun.intensity = worldMode==='pretty'?1.45:dayF * 1.37 + 0.10;
   sun.color.setHex(isBloodMoon ? 0xff8866 : (rainIntensity > 0.3 ? 0xccddee : 0xfff2cc));
   moonlight.intensity = nightF * 0.65 + 0.05;
   moonlight.color.setHex(isBloodMoon ? 0xff5555 : 0xb8c8ff);
   hemi.intensity = 0.50 + dayF * 0.43;
   hemi.color.setHSL(isBloodMoon ? 0.02 : 0.58, 0.5, 0.5 + dayF * 0.15);
   hemi.groundColor = new THREE.Color(isBloodMoon ? 0x3a1515 : 0x405040);
-  amb.intensity = 0.42 + dayF * 0.12;
+  amb.intensity = 0.36 + dayF * 0.08;
   amb.color.setHex(isBloodMoon && nightF > 0.3 ? 0x884444 : (nightF > 0.5 ? 0x8899cc : 0xffffff));
   stars.material.opacity = Math.max(0, 1 - dayF * 4) * (1 - rainIntensity) * (isBloodMoon ? 0.3 : 1);
   stars.position.copy(camera.position);
@@ -2285,6 +2357,9 @@ function updateSky(dt){
   const bmt = document.getElementById('bloodmoon-tint');
   bmt.style.opacity = isBloodMoon ? Math.min(1, nightF * 1.4) * 0.7 : 0;
   scene.background = botC;
+  TX.water.wrapS=TX.water.wrapT=THREE.RepeatWrapping;
+  TX.water.offset.x=(TX.water.offset.x+dt*.018)%1;
+  TX.water.offset.y=(TX.water.offset.y+dt*.009)%1;
 }
 
 /* ===== MOBS (survival) ===== */
@@ -2499,36 +2574,132 @@ function buildWolf(g, def){
   g.userData.legs = [];
   for(const p of legPositions) g.userData.legs.push(addBox(g, legGeo[0], legGeo[1], legGeo[2], p[0], p[1], p[2], legMat));
 }
-// Combat 1.0: chunky voxel dinosaur silhouettes, no external models required.
+// PRIMAL RUSH: three original, articulated reptile silhouettes.
+const dcScaleMap=makeTex((ctx,n)=>{
+ ctx.fillStyle='#c7c5b0';ctx.fillRect(0,0,n,n);
+ for(let y=-4;y<n+5;y+=5)for(let x=-4;x<n+5;x+=7){
+  const off=(Math.floor(y/5)%2)*3.5,v=164+Math.floor(Math.random()*72);
+  ctx.fillStyle='rgb('+v+','+v+','+Math.max(0,v-9)+')';
+  ctx.beginPath();ctx.ellipse(x+off,y,3.25,2.15,.16,0,Math.PI*2);ctx.fill();
+  ctx.strokeStyle='#999581';ctx.lineWidth=.35;ctx.stroke();
+ }
+},128);
+dcScaleMap.magFilter=THREE.LinearFilter;dcScaleMap.minFilter=THREE.LinearMipmapLinearFilter;dcScaleMap.generateMipmaps=true;
+function dcBatchDinoJoint(group){
+ for(const child of [...group.children])if(child.isGroup)dcBatchDinoJoint(child);
+ const byMaterial=new Map();
+ for(const mesh of [...group.children]){
+  if(!mesh.isMesh||!mesh.geometry)continue;
+  if(!byMaterial.has(mesh.material))byMaterial.set(mesh.material,[]);
+  byMaterial.get(mesh.material).push(mesh);
+ }
+ for(const [material,meshes] of byMaterial){
+  if(meshes.length<2)continue;
+  const arrays={position:[],normal:[],uv:[]};
+  for(const mesh of meshes){
+   mesh.updateMatrix();
+   const g=mesh.geometry.index?mesh.geometry.toNonIndexed():mesh.geometry.clone();
+   g.applyMatrix4(mesh.matrix);
+   for(const name of Object.keys(arrays))arrays[name].push(g.getAttribute(name).array);
+   g.dispose();group.remove(mesh);mesh.geometry.dispose();
+  }
+  const merged=new THREE.BufferGeometry();
+  for(const [name,list] of Object.entries(arrays)){
+   const values=new Float32Array(list.reduce((n,a)=>n+a.length,0));let at=0;
+   for(const a of list){values.set(a,at);at+=a.length;}
+   merged.setAttribute(name,new THREE.BufferAttribute(values,name==='uv'?2:3));
+  }
+  merged.computeBoundingSphere();
+  const mesh=new THREE.Mesh(merged,material);mesh.castShadow=true;
+  mesh.userData.isEye=meshes.every(m=>m.userData.isEye);
+  group.add(mesh);
+ }
+}
 function buildDinosaur(g,def,type){
- const s=def.size, hide=new THREE.MeshLambertMaterial({color:def.color});
- const belly=new THREE.MeshLambertMaterial({color:0xd6b887});
- const dark=new THREE.MeshLambertMaterial({color:0x294536});
- const horn=new THREE.MeshLambertMaterial({color:0xf8e5b1});
- const eye=new THREE.MeshBasicMaterial({color:0xffdf6a});
- addBox(g,s*.85,s*.7,s*1.5,0,s*.92,0,hide);
- const head=new THREE.Group();head.position.set(0,s*1.45,s*.75);g.add(head);
- addBox(head,s*.7,s*.58,s*.72,0,0,0,hide);
- addBox(head,s*.58,s*.27,s*.63,0,-s*.19,s*.47,belly);
- [-1,1].forEach(sgn=>{let e=addBox(head,s*.12,s*.12,s*.07,sgn*s*.25,s*.11,s*.1,eye);e.userData.isEye=true;});
- // tapered articulated tail
- const tail=new THREE.Group();tail.position.set(0,s*.97,-s*.75);g.add(tail);
- for(let i=0;i<4;i++)addBox(tail,s*(.48-i*.1),s*(.43-i*.09),s*.48,0,s*(.05+i*.07),-s*(.25+i*.39),hide);
- g.userData.tail=tail;
- g.userData.legs=[];
- const legN=type==='triceratops'?4:2;
- for(let i=0;i<legN;i++){
-  const x=(i%2===0?-1:1)*s*.32,z=legN===4?(i<2?-s*.49:s*.48):(-s*.22);
-  g.userData.legs.push(addBox(g,s*.21,s*.76,s*.24,x,s*.39,z,hide));
+ const s=def.size,trike=type==='triceratops',rex=type==='rex';
+ const hide=new THREE.MeshLambertMaterial({color:rex?0x9d7152:trike?0x687c60:0x536e42,map:dcScaleMap});
+ const belly=new THREE.MeshLambertMaterial({color:0xc3a981});
+ const ridge=new THREE.MeshLambertMaterial({color:rex?0x5c3825:0x34452c});
+ const horn=new THREE.MeshLambertMaterial({color:0xe0cfaa});
+ const eye=new THREE.MeshBasicMaterial({color:0xe9ad43});
+ const pupil=new THREE.MeshBasicMaterial({color:0x11110e});
+ const mouth=new THREE.MeshLambertMaterial({color:0x412b25});
+ const node=(parent,x,y,z)=>{const q=new THREE.Group();q.position.set(x*s,y*s,z*s);parent.add(q);return q;};
+ function oval(parent,x,y,z,a,b,c,mat,rot=0){
+  const m=new THREE.Mesh(new THREE.SphereGeometry(1,10,8),mat);
+  m.position.set(x*s,y*s,z*s);m.scale.set(a*s,b*s,c*s);m.rotation.x=rot;m.castShadow=true;parent.add(m);return m;
  }
- if(type==='triceratops'){
-   addBox(head,s*.91,s*.62,s*.18,0,s*.21,-s*.23,hide);
-   for(let sign of [-1,1]) addBox(head,s*.14,s*.38,s*.14,sign*s*.31,s*.53,s*.1,horn);
-   addBox(head,s*.13,s*.31,s*.14,0,s*.11,s*.61,horn);
+ function tapered(parent,a,b,r0,r1,mat){
+  const A=new THREE.Vector3(...a).multiplyScalar(s),B=new THREE.Vector3(...b).multiplyScalar(s);
+  const d=B.clone().sub(A),m=new THREE.Mesh(new THREE.CylinderGeometry(r1*s,r0*s,d.length(),8,1),mat);
+  m.position.copy(A).add(B).multiplyScalar(.5);
+  m.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),d.normalize());
+  m.castShadow=true;parent.add(m);return m;
+ }
+ const bodyY=trike?.70:.91;
+ oval(g,0,bodyY,0,trike?.50:rex?.45:.30,trike?.48:.39,trike?.80:.69,hide);
+ oval(g,0,bodyY-.18,.06,trike?.38:.27,.23,.53,belly);
+ oval(g,0,bodyY+.28,-.08,trike?.40:.27,.13,.51,ridge);
+ // Shape the neck and distinctive skulls rather than using cube heads.
+ tapered(g,[0,bodyY,.43],[0,trike?.88:1.20,.78],trike?.33:.25,trike?.26:.21,hide);
+ const head=node(g,0,trike?.89:1.22,.77);g.userData.dinoHead=head;
+ oval(head,0,0,.04,trike?.34:rex?.34:.22,trike?.31:rex?.31:.20,trike?.43:rex?.49:.40,hide);
+ oval(head,0,-.08,trike?.34:.36,trike?.23:rex?.29:.16,trike?.20:.14,trike?.28:.33,hide);
+ const jaw=node(head,0,-.11,.07);g.userData.dinoJaw=jaw;
+ oval(jaw,0,-.06,.23,trike?.19:rex?.25:.15,.09,.33,belly);
+ oval(head,0,-.14,.24,trike?.19:.22,.048,.28,mouth);
+ for(const sign of [-1,1]){
+  const eyeX=(trike?.31:rex?.30:.20)*sign;
+  const a=oval(head,eyeX,.075,.14,.052,.062,.064,eye);a.userData.isEye=true;
+  const b=oval(head,eyeX+sign*.031,.075,.158,.033,.043,.028,pupil);b.userData.isEye=true;
+  oval(head,sign*(trike?.14:.15),-.015,.53,.025,.029,.025,mouth);
+  if(!trike)for(let i=0;i<3;i++)tapered(head,[sign*(rex?.19:.13),-.13,.24+i*.10],[sign*(rex?.19:.13),-.22,.26+i*.10],.025,0,horn);
+ }
+ if(trike){
+  oval(head,0,.16,-.22,.56,.52,.13,ridge);
+  oval(head,0,.14,-.15,.48,.44,.12,hide);
+  for(const sign of [-1,1]){
+   tapered(head,[sign*.25,.23,.09],[sign*.32,.47,.48],.105,.012,horn);
+  }
+  tapered(head,[0,.06,.43],[0,.20,.73],.11,.009,horn);
  }else{
-   for(let sign of [-1,1]) addBox(g,s*.14,s*.26,s*.31,sign*s*.41,s*1.25,s*.35,hide);
-   for(let i=0;i<4;i++)addBox(g,s*.16,s*.19,s*.18,0,s*1.33,-s*(.3+i*.31),dark);
+  for(const sign of [-1,1]){
+   tapered(g,[sign*(rex?.32:.22),1.08,.37],[sign*(rex?.39:.29),.87,.56],.085,.045,hide);
+   tapered(g,[sign*(rex?.39:.29),.87,.56],[sign*(rex?.38:.28),.87,.68],.049,.016,horn);
+  }
  }
+ // The hip is the pivot, so the foot plants beneath the animal on each stride.
+ g.userData.legs=[];
+ const legCount=trike?4:2;
+ for(let i=0;i<legCount;i++){
+  const sign=i%2===0?-1:1,z=trike?(i<2?-.47:.44):-.22;
+  const hipY=trike?.58:.73,legX=(trike?.36:rex?.31:.23)*sign;
+  const leg=node(g,legX,hipY,z);
+  oval(leg,0,-.15,0,trike?.16:rex?.18:.13,.27,.20,hide,-.15);
+  tapered(leg,[0,-.24,-.04],[0,-hipY+.11,.05],trike?.10:.08,.045,hide);
+  oval(leg,0,-hipY+.06,.095,trike?.13:.105,.066,.20,belly);
+  g.userData.legs.push(leg);
+ }
+ const tail=node(g,0,bodyY,-.60);g.userData.tail=tail;
+ tapered(tail,[0,0,0],[0,.02,-.55],trike?.23:rex?.26:.18,.13,hide);
+ const tip=node(tail,0,.02,-.55);g.userData.dinoTailTip=tip;
+ tapered(tip,[0,0,0],[0,.08,trike?-.47:-.60],.13,.055,hide);
+ tapered(tip,[0,.08,trike?-.47:-.60],[0,.13,trike?-.73:-.96],.055,.005,hide);
+ dcBatchDinoJoint(g);
+}
+function dcAnimateDinosaur(m,dt){
+ const u=m.mesh.userData;
+ if(!u.dinoHead)return false;
+ const speed=Math.hypot(m.vel.x,m.vel.z),amount=Math.min(1,speed/.075);
+ const stride=m.type==='triceratops'?5.3:m.type==='rex'?6.5:10;
+ m.walkPhase+=dt*stride*(.35+amount*.85);
+ const swing=Math.sin(m.walkPhase)*Math.min(.55,amount*.55);
+ if(u.legs)u.legs.forEach((leg,j)=>leg.rotation.x=swing*(j%2===0?1:-1)*(j>=2?-1:1));
+ if(u.tail)u.tail.rotation.y=Math.sin(m.walkPhase*.57)*(.12+amount*.15);
+ if(u.dinoTailTip)u.dinoTailTip.rotation.y=Math.sin(m.walkPhase*.57-.7)*.16;
+ u.dinoHead.rotation.x=Math.sin(m.walkPhase*2)*amount*.025-(m.windupTarget ? .12 : 0);
+ u.dinoJaw.rotation.x=m.windupTarget ? .36+Math.sin(m.walkPhase)*.05 : .035;
+ return true;
 }
 function makeMobMesh(type){
   const def = MOB_TYPES[type];
@@ -2578,7 +2749,7 @@ function spawnMob(type, x, y, z){
   };
   // Revolution challenge: all hostile Survival dinosaurs and monsters are tougher.
    if(['survival','nether','end'].includes(worldMode) && def.hostile){
-    const bonus=['rex','triceratops','raptor'].includes(type)?2.35:1.85;
+    const bonus=['rex','triceratops','raptor'].includes(type)?(isPrimalRush()?1.8:2.35):1.85;
     mob.hp=Math.round(mob.hp*bonus);mob.maxHp=mob.hp;
     mob.def=Object.assign({},mob.def,{speed:mob.def.speed*1.23,dmg:mob.def.dmg*1.55});
   }
@@ -2630,8 +2801,7 @@ function updateMobs(dt){
     m.leapCD = Math.max(0,m.leapCD-dt);
     m.surgeCD = Math.max(0,m.surgeCD-dt);
     m.surgeT = Math.max(0,m.surgeT-dt);
-    m.walkPhase += dt * 8;
-    if(m.mesh.userData.tail) m.mesh.userData.tail.rotation.y=Math.sin(m.walkPhase*.35)*.20;
+    if(!m.mesh.userData.dinoHead){m.walkPhase += dt * 8;if(m.mesh.userData.tail)m.mesh.userData.tail.rotation.y=Math.sin(m.walkPhase*.35)*.20;}
     if(m.type==='raptor' && m.target===player && m.onGround && m.atkCD<=0 && Math.random()<0.006){m.vel.y=.23;m.onGround=false;}
 
     if(m.retreatT > 0) m.retreatT -= dt;
@@ -2661,8 +2831,9 @@ function updateMobs(dt){
     } else if(m.target === player){
       const desired = horizDist > 2.5 ? 1 : (horizDist < 1.4 ? -0.4 : 0);
       const burst = m.surgeT>0 ? 2.15 : 1;
-      m.vel.x = (dx/horizDist) * m.def.speed * desired * burst;
-      m.vel.z = (dz/horizDist) * m.def.speed * desired * burst;
+      const rush=isPrimalRush()&&m.mesh.userData.dinoHead?1.12:1;
+      m.vel.x = (dx/horizDist) * m.def.speed * desired * burst*rush;
+      m.vel.z = (dz/horizDist) * m.def.speed * desired * burst*rush;
       m.mesh.rotation.y = Math.atan2(dx, dz);
       const attackRange=m.def.boss?3.0:2.35;
       if(m.windupTarget===player && m.windup<=0){
@@ -2687,9 +2858,11 @@ function updateMobs(dt){
     const size = m.def.size;
     const nx = m.pos.x + m.vel.x;
     if(m.def.flying||!mobCollides(nx, m.pos.y, m.pos.z, size)) m.pos.x = nx;
+    else if(m.mesh.userData.dinoHead&&m.onGround&&!mobCollides(m.pos.x,m.pos.y+1.001,m.pos.z,size)&&!mobCollides(nx,m.pos.y+1.001,m.pos.z,size)){m.pos.y+=1.001;m.pos.x=nx;m.vel.y=0;}
     else m.vel.x = 0;
     const nz = m.pos.z + m.vel.z;
     if(m.def.flying||!mobCollides(m.pos.x, m.pos.y, nz, size)) m.pos.z = nz;
+    else if(m.mesh.userData.dinoHead&&m.onGround&&!mobCollides(m.pos.x,m.pos.y+1.001,m.pos.z,size)&&!mobCollides(m.pos.x,m.pos.y+1.001,nz,size)){m.pos.y+=1.001;m.pos.z=nz;m.vel.y=0;}
     else m.vel.z = 0;
     const ny = m.pos.y + m.vel.y;
     if(m.def.flying||!mobCollides(m.pos.x, ny, m.pos.z, size)) m.pos.y = ny;
@@ -2704,7 +2877,7 @@ function updateMobs(dt){
     if(m.pos.y < -25){ m.pos.y = WORLD_HEIGHT - 5; m.vel.y = 0; }
     m.mesh.position.copy(m.pos);
     const swing = Math.sin(m.walkPhase) * 0.5;
-    if(m.mesh.userData.legs) m.mesh.userData.legs.forEach((leg, j) => { leg.rotation.x = swing * (j%2===0?1:-1); });
+    if(!dcAnimateDinosaur(m,dt)&&m.mesh.userData.legs)m.mesh.userData.legs.forEach((leg,j)=>{leg.rotation.x=swing*(j%2===0?1:-1);});
     if(m.mesh.userData.legL){
       m.mesh.userData.legL.rotation.x = swing * 1.2;
       m.mesh.userData.legR.rotation.x = -swing * 1.2;
@@ -4096,15 +4269,15 @@ function updatePlayer(dt){
   const moving = move.lengthSq() > 0;
   if(moving) move.normalize();
   const sprinting = keys['shift'] && moving && !player.inWater;
-  const baseSpeed = player.inWater ? SWIM_SPEED : WALK_SPEED;
-  let speed = baseSpeed * (sprinting ? SPRINT_MULT : 1) * (speedPotionTimer>0?1.55:1);
+  const baseSpeed = (player.inWater ? SWIM_SPEED : WALK_SPEED)*(isPrimalRush()?1.23:1);
+  let speed = baseSpeed * (sprinting ? (isPrimalRush()?1.68:SPRINT_MULT) : 1) * (speedPotionTimer>0?1.55:1);
   if(player.blocking) speed *= 0.55;
   const grav = player.inWater ? GRAVITY * 0.35 : GRAVITY;
   const targetVX = move.x * speed, targetVZ = move.z * speed;
-  const accel = player.inWater ? 0.12 : 0.35;
+  const accel = player.inWater ? 0.12 : isPrimalRush()?.48:.35;
   player.vel.x += (targetVX - player.vel.x) * accel;
   player.vel.z += (targetVZ - player.vel.z) * accel;
-  if(dashMomentumT>0 && worldMode==='pvp' && !player.inWater && !flying){
+  if(dashMomentumT>0 && (worldMode==='pvp'||(isPrimalRush()&&worldMode==='survival')) && !player.inWater && !flying){
     const strength=Math.min(1,dashMomentumT/.12);
     player.vel.x+=dashDirX*.21*strength;
     player.vel.z+=dashDirZ*.21*strength;
@@ -4298,7 +4471,7 @@ function playerDeath(srcBot){
     overlay.style.display = 'flex';
     const byText = srcBot ? ('Killed by ' + (srcBot.name || 'Unknown') + ' (' + shortWeaponName(srcBot.weapon || '') + ')') : 'You fell into the void';
     document.getElementById('respawnBy').textContent = byText;
-    let timer = 5;
+    let timer = isPrimalRush()?3:5;
     document.getElementById('respawnTimer').textContent = timer;
     if(player._respawnInterval) clearInterval(player._respawnInterval);
     player._respawnInterval = setInterval(() => {
@@ -4399,7 +4572,7 @@ function tryMine(){
   if(newDamage >= info.hp){
     blockDamageMap.delete(key);
     world[idx(bx,by,bz)] = B.AIR;
-    markDirty(oldType);
+    markBlockChange(bx,by,bz,oldType,B.AIR);
     mpSendBlock(bx,by,bz,B.AIR);
     stats.mined++; score += 1;if(worldMode==='survival')missionProgress('mined');
     let dropId = null;
@@ -4450,7 +4623,7 @@ function tryPlace(){
   const existing = world[idx(nx,ny,nz)];
   if(existing !== B.AIR && existing !== B.WATER) return;
   world[idx(nx,ny,nz)] = info.block;
-  markDirty(info.block);
+  markBlockChange(nx,ny,nz,existing,info.block);
   mpSendBlock(nx,ny,nz,info.block);
   stats.placed++; score += 1;
   playSound('place');
@@ -4468,9 +4641,9 @@ let dashMomentumT=0,dashDirX=0,dashDirZ=0;
 let attackSwingT=0,attackSwingDuration=.4;
 let lastPerfectDodgeAt=-10000;
 function combatDash(){
-  if(!worldReady || player.dead || worldMode !== 'pvp') return;
+  if(!worldReady||player.dead||flying||player.inWater||!(worldMode==='pvp'||(isPrimalRush()&&worldMode==='survival')))return;
   if(dashCooldown > 0){ showToast('Dash ready in '+Math.ceil(dashCooldown)+'s','⏳');return; }
-  dashCooldown = 5.5;
+  dashCooldown = isPrimalRush()?3.8:5.5;
   dashProtection = .42;
   const forward = new THREE.Vector3(-Math.sin(player.yaw),0,-Math.cos(player.yaw));
   // Dash toward held movement keys, or camera forward otherwise.
@@ -4517,7 +4690,7 @@ function updateCombatAbilities(dt){
   if(comboTimer>0){comboTimer-=dt;if(comboTimer<=0)combatCombo=0;}
   const hud=document.getElementById('combatAbilityHUD');
   if(!hud)return;
-  hud.style.display=worldMode==='pvp'&&worldReady?'block':'none';
+  hud.style.display=(worldMode==='pvp'||(isPrimalRush()&&worldMode==='survival'))&&worldReady?'block':'none';
   const d=document.getElementById('dashStatus');
   d.textContent=dashCooldown<=0?'Q — Dash: READY':'Q — Dash: '+dashCooldown.toFixed(1)+'s';
   d.className=dashCooldown<=0?'ready':'cooling';
@@ -4575,7 +4748,7 @@ function tryAttack(){
   const item = inventory[hotbar];
   let cooldown = 0.4;
   if(item && ITEMS[item.id] && ITEMS[item.id].atkSpeed) cooldown = ITEMS[item.id].atkSpeed;
-  player.atkCD = item && ITEMS[item.id] && ITEMS[item.id].type === 'mace' ? cooldown * 0.72 : cooldown;
+  player.atkCD = Math.max(.14,(item && ITEMS[item.id] && ITEMS[item.id].type === 'mace' ? cooldown * 0.72 : cooldown)*(isPrimalRush()?.82:1));
   attackSwingDuration=Math.max(.16,Math.min(.9,player.atkCD));
   attackSwingT=attackSwingDuration;
 
@@ -4705,7 +4878,7 @@ function tryAttack(){
       const b=world[idx(currentTarget.x,currentTarget.y,currentTarget.z)];
       if(b!==B.AIR && b!==B.BEDROCK && b!==B.ARENA_FLOOR && b!==B.ARENA_WALL){
         world[idx(currentTarget.x,currentTarget.y,currentTarget.z)]=B.AIR;
-        markDirty(b);spawnDroppedItem(b===B.WOOD?'wood':b===B.STONE?'stone':'diamond',currentTarget.x+.5,currentTarget.y+.5,currentTarget.z+.5,false);
+        markBlockChange(currentTarget.x,currentTarget.y,currentTarget.z,b,B.AIR);spawnDroppedItem(b===B.WOOD?'wood':b===B.STONE?'stone':'diamond',currentTarget.x+.5,currentTarget.y+.5,currentTarget.z+.5,false);
         showToast('Block deleted — item dropped','🪄');
       }
     } else tryMine();
@@ -5738,8 +5911,9 @@ function setupWorld(mode){
     if(!restored)resetInventory();
   }
   clearAllMeshes();
+  clearDinoDecor();
   clearPrettyWorld();
-  for(const m of mobs){ scene.remove(m.mesh); }
+  for(const m of mobs){scene.remove(m.mesh);m.mesh.traverse(o=>{if(o.geometry&&o.geometry!==blockGeo)o.geometry.dispose();if(o.material){for(const mat of (Array.isArray(o.material)?o.material:[o.material]))mat.dispose();}});}
   mobs.length = 0;
   for(const b of fighterBots){ scene.remove(b.mesh); }
   fighterBots.length = 0;
@@ -5759,7 +5933,7 @@ function setupWorld(mode){
   blockDamageMap.clear();
 
   // Reset player state
-  dinoArenaTimer=35;dinoArenaWave=0;
+  dinoArenaTimer=isPrimalRush()?9:35;dinoArenaWave=0;arenaWavePending=0;spawnT=0;
   player.hp = 20;
   player.goldenHp = 0;player.maxGoldenHp=8;elytraGliding=false;rocketBoost=0;
   player.maxHp = 20;
@@ -5814,9 +5988,9 @@ function setupWorld(mode){
     for(let i=0;i<12;i++){
       const types = ['zombie','skeleton','sporeburst','spider','raptor','raptor','triceratops','voidmoth'];
       const t = types[i % types.length];
-      const x = 5 + Math.random()*(WORLD_SIZE-10);
-      const z = 5 + Math.random()*(WORLD_SIZE-10);
-      spawnMob(t, x, terrainH(x,z)+2, z);
+      const near=isPrimalRush()&&i<5?dcRushSpawnPosition(t,true):null;
+      if(near)spawnMob(t,...near);
+      else {const x=5+Math.random()*(WORLD_SIZE-10),z=5+Math.random()*(WORLD_SIZE-10);spawnMob(t,x,terrainH(x,z)+2,z);}
     }
     if(DINO44_EXPEDITION_SLOT){
       for(const site of DINO44_HABITATS){
@@ -6698,7 +6872,7 @@ document.addEventListener('touchmove',e=>{if(e.target.closest('#touchJoystick,#t
 applyDinoControlMode();
 
 /* ===== DINOCRAFT COMBAT 1.0: DINO ARENA EVENTS ===== */
-let dinoArenaTimer=35, dinoArenaWave=0;
+let dinoArenaTimer=isPrimalRush()?9:35, dinoArenaWave=0;
 let arenaWaveRecord=0;
 const DC_CHALLENGE_KEY='dinocraft46_arena_challenge';
 const dcChallengeGoals=[
@@ -6782,7 +6956,7 @@ function updateDinoArena(dt){
    earnCoins(coins,'Cleared dinosaur wave '+cleared);
    showToast('🏆 WAVE '+cleared+' CLEARED! +'+coins+' COINS','🏆');
    if(cleared%5===0){player.hp=Math.min(player.maxHp,player.hp+Math.max(5,Math.round(player.maxHp*.22)));updateHUD();showToast('💚 SURVIVAL MILESTONE — BONUS HEAL!','💚');}
-   dinoArenaTimer=Math.max(dinoArenaTimer,cleared%5===0?12:7);
+   dinoArenaTimer=Math.max(dinoArenaTimer,isPrimalRush()?(cleared%5===0?9:4):(cleared%5===0?12:7));
  }
  dinoArenaTimer-=dt;
  waveLabel.textContent='⚔️ WAVE '+(dinoArenaWave+1)+' IN '+Math.ceil(Math.max(0,dinoArenaTimer))+'s';
@@ -6795,7 +6969,7 @@ function updateDinoArena(dt){
  const x=WORLD_SIZE/2+11,z=WORLD_SIZE/2+10;
  const m=spawnMob(type,x,22,z);
  if(m){
-   if(arenaDifficulty==='apex'||arenaDifficulty==='hard'){const mult=arenaDifficulty==='apex'?4.2:2.7;m.hp*=mult;m.maxHp*=mult;spawnMob(arenaDifficulty==='apex'?'rex':'raptor',x+5,22,z+4);}
+   if(arenaDifficulty==='apex'||arenaDifficulty==='hard'){const mult=arenaDifficulty==='apex'?(isPrimalRush()?3.2:4.2):(isPrimalRush()?1.9:2.7);m.hp*=mult;m.maxHp*=mult;spawnMob(arenaDifficulty==='apex'?'rex':'raptor',x+5,22,z+4);}
    if(type==='raptor'){spawnMob('raptor',x+3,22,z+1);spawnMob('raptor',x-3,22,z+1);}
    // Scale the complete wave, including raptor reinforcements.
    const waveScale=1+Math.min(1.35,Math.max(0,dinoArenaWave-1)*.085);
@@ -6813,37 +6987,51 @@ function updateDinoArena(dt){
    showToast(type==='rex'?'🦖 BOSS WAVE: TYRANT REX!':'🦖 DINOSAUR INVASION: '+type.toUpperCase(),'⚔️');
    if(type==='rex')showBossBar('🦖 TYRANT REX — ARENA BOSS',m.hp,m.maxHp);
  }
- dinoArenaTimer=arenaDifficulty==='easy'?100:arenaDifficulty==='apex'?22:arenaDifficulty==='hard'?35:65;
+ dinoArenaTimer=isPrimalRush()?(arenaDifficulty==='easy'?14:arenaDifficulty==='apex'?4:arenaDifficulty==='hard'?6:8):(arenaDifficulty==='easy'?100:arenaDifficulty==='apex'?22:arenaDifficulty==='hard'?35:65);
 }
 
 /* ===== SURVIVAL SPAWNING ===== */
 let spawnT = 0;
-function tickSpawn(dt){
-  if(worldMode !== 'survival') return;
-  spawnT += dt;
-  if(spawnT < 4) return;
-  spawnT = 0;
-  if(mobs.length > 32) return;
-  const r = Math.random();
-  const hostileChance = isBloodMoon && lastNightF > 0.3 ? 0.83 : 0.73;
-  if(r < 0.4 && !(isBloodMoon && lastNightF > 0.3)){
-    const types = ['pig','cow','sheep','chicken','wolf'];
-    const t = types[Math.floor(Math.random()*types.length)];
-    const x = 8 + Math.random()*(WORLD_SIZE-16), z = 8 + Math.random()*(WORLD_SIZE-16);
-    spawnMob(t, x, terrainH(x,z)+2, z);
-  } else if(r < 0.4 + hostileChance){
-    const types = ['zombie','skeleton','sporeburst','spider','raptor','raptor','triceratops','voidmoth'];
-    if(Math.random() < 0.22) types.push('rex','triceratops');
-    const t = types[Math.floor(Math.random()*types.length)];
-    const x = 5 + Math.random()*(WORLD_SIZE-10), z = 5 + Math.random()*(WORLD_SIZE-10);
-    spawnMob(t, x, terrainH(x,z)+2, z);
-  } else {
-    if(!mobs.some(m => m.type === 'golem' && !m.dead) && !isBloodMoon){
-      const x = WORLD_SIZE/2 + 14, z = WORLD_SIZE/2 + 14;
-      const g = spawnMob('golem', x, terrainH(x,z)+3, z);
-      if(g){ showBossBar('🗿 ANCIENT GOLEM', g.hp, g.maxHp); showToast('Ancient Golem spawned!', '🗿'); }
-    }
+function dcRushSpawnPosition(type,nearPlayer=true){
+ const def=MOB_TYPES[type];if(!def)return null;
+ for(let n=0;n<24;n++){
+  const a=Math.random()*Math.PI*2,r=10+Math.random()*13;
+  const x=nearPlayer?Math.floor(player.pos.x+Math.cos(a)*r)+.5:5.5+Math.random()*(WORLD_SIZE-11);
+  const z=nearPlayer?Math.floor(player.pos.z+Math.sin(a)*r)+.5:5.5+Math.random()*(WORLD_SIZE-11);
+  if(x<3||z<3||x>WORLD_SIZE-3||z>WORLD_SIZE-3)continue;
+  const h=Math.min(WORLD_HEIGHT-5,Math.floor(terrainH(x,z)+6));
+  for(let y=h;y>=Math.max(3,h-12);y--){
+   const ground=getBlock(x,y-1,z);
+   if(nearPlayer&&Math.abs(y-player.pos.y)>7)continue;
+   if(!BLOCKS[ground]?.solid||ground===B.LEAVES||ground===B.WOOD||getBlock(x,y,z)!==B.AIR)continue;
+   if(mobCollides(x,y+.05,z,def.size))continue;
+   if(mobs.some(m=>!m.dead&&Math.hypot(m.pos.x-x,m.pos.z-z)<3))continue;
+   return [x,y+.05,z];
   }
+ }
+ return null;
+}
+function tickSpawn(dt){
+ if(worldMode!=='survival'||!worldReady||player.dead)return;
+ spawnT+=dt;
+ if(spawnT<(isPrimalRush()?2.1:4))return;
+ spawnT=0;
+ if(mobs.length>=32)return;
+ if(isPrimalRush()){
+  const r=Math.random(),blood=isBloodMoon&&lastNightF>.3;
+  const pool=r<.22&&!blood?['pig','cow','sheep','chicken','wolf']:
+    ['raptor','raptor','raptor','triceratops','zombie','sporeburst','spider','voidmoth'];
+  if(r>.95&&!mobs.some(m=>!m.dead&&m.def.boss))pool.unshift('rex','rex','golem');
+  const type=pool[Math.floor(Math.random()*pool.length)];
+  const pos=dcRushSpawnPosition(type,true)||dcRushSpawnPosition(type,false);
+  if(pos)spawnMob(type,...pos);
+  return;
+ }
+ const r=Math.random(),blood=isBloodMoon&&lastNightF>.3;
+ const pool=r<.4&&!blood?['pig','cow','sheep','chicken','wolf']:['zombie','skeleton','sporeburst','spider','raptor','raptor','triceratops','voidmoth'];
+ if(r>.95&&!mobs.some(m=>!m.dead&&m.def.boss))pool.push('rex','golem');
+ const type=pool[Math.floor(Math.random()*pool.length)],x=5+Math.random()*(WORLD_SIZE-10),z=5+Math.random()*(WORLD_SIZE-10);
+ spawnMob(type,x,terrainH(x,z)+2,z);
 }
 
 
@@ -6905,6 +7093,7 @@ document.addEventListener('visibilitychange',()=>{if(document.visibilityState===
 function refreshDinoSettings(){
  document.getElementById('controlModeSelect').value=dinoSettings.controls;
  document.getElementById('graphicsSelect').value=dinoSettings.graphics;
+ document.getElementById('paceSelect').value=dinoSettings.pace;
  document.getElementById('mouseSpeed').value=String(dinoSettings.mouse);
  document.getElementById('touchSpeed').value=String(dinoSettings.touch);
  document.getElementById('mouseSpeedText').textContent=dinoSettings.mouse.toFixed(1)+'×';
@@ -6969,6 +7158,11 @@ document.getElementById('controlModeSelect').addEventListener('change',e=>{
  dinoSettings=cleanDinoSettings(dinoSettings);
  applyDinoControlMode();refreshDinoSettings();saveDinoSettings();
  showToast(touchCapable?'Mobile touch controls selected':'Keyboard & mouse controls selected','⚙️');
+});
+document.getElementById('paceSelect').addEventListener('change',e=>{
+ dinoSettings.pace=e.target.value==='classic'?'classic':'rush';saveDinoSettings();
+ if(isPrimalRush())dinoArenaTimer=Math.min(dinoArenaTimer,9);
+ showToast(isPrimalRush()?'Primal Rush enabled — move fast!':'Classic pace enabled','🦖');
 });
 document.getElementById('graphicsSelect').addEventListener('change',e=>{
  dinoSettings.graphics=e.target.value;dinoSettings=cleanDinoSettings(dinoSettings);
@@ -7241,7 +7435,7 @@ function mpConnect(action){
   }else if(m.t==='block'){
    if(!mpWaitingWorld && [m.x,m.y,m.z,m.type].every(Number.isInteger) && m.x>=0&&m.x<WORLD_SIZE&&m.y>=0&&m.y<WORLD_HEIGHT&&m.z>=0&&m.z<WORLD_SIZE){
     const at=idx(m.x,m.y,m.z),old=world[at];
-    if(old!==m.type){world[at]=m.type;markDirty(old);markDirty(m.type);}
+    if(old!==m.type){world[at]=m.type;markBlockChange(m.x,m.y,m.z,old,m.type);}
    }
   }else if(m.t==='hit' && mpMode==='pvp'){
    playerHurt(5,{type:'fighter',name:String(m.from||'Player'),weapon:'iron_sword'});
@@ -7285,12 +7479,12 @@ function mpUpdate(dt){
  }else if(!mpHost&&mpMobSnapshotLoaded){
   const alpha=Math.min(1,dt*10);
   for(const m of mpRemoteMobs.values()){
-   m.pos.x+=(m.mpTargetX-m.pos.x)*alpha;
-   m.pos.y+=(m.mpTargetY-m.pos.y)*alpha;
-   m.pos.z+=(m.mpTargetZ-m.pos.z)*alpha;
+   const dx=(m.mpTargetX-m.pos.x)*alpha,dz=(m.mpTargetZ-m.pos.z)*alpha;
+   m.pos.x+=dx;m.pos.y+=(m.mpTargetY-m.pos.y)*alpha;m.pos.z+=dz;
    m.mesh.position.copy(m.pos);
-   m.walkPhase+=dt*8;
-   if(m.mesh.userData.tail)m.mesh.userData.tail.rotation.y=Math.sin(m.walkPhase*.35)*.2;
+   m.vel.x=dx;m.vel.z=dz;
+   if(Math.hypot(dx,dz)>.002)m.mesh.rotation.y=Math.atan2(dx,dz);
+   if(!dcAnimateDinosaur(m,dt)){m.walkPhase+=dt*8;if(m.mesh.userData.tail)m.mesh.userData.tail.rotation.y=Math.sin(m.walkPhase*.35)*.2;}
   }
  }
  for(const p of mpPeers.values()){
@@ -7339,19 +7533,29 @@ window.addEventListener('pagehide',()=>{if(mpSocket)mpSocket.close();});
 
 /* ===== MAIN LOOP ===== */
 let lastTime = performance.now() / 1000;
+const DC_SIM_STEP=1/60;
+let dcSimAccumulator=0;
 function animate(){
-  requestAnimationFrame(animate);
-  const now = performance.now() / 1000;
-  updateDinoFps(now*1000);
-  let dt = now - lastTime;
-  lastTime = now;
-  if(dt > 0.1) dt = 0.1;
+ requestAnimationFrame(animate);
+ const now=performance.now()/1000;
+ const elapsed=Math.max(0,Math.min(.1,now-lastTime));lastTime=now;
+ dcSimAccumulator=Math.min(DC_SIM_STEP*5,dcSimAccumulator+elapsed);
+ let steps=0;
+ while(dcSimAccumulator+1e-9>=DC_SIM_STEP&&steps<5){
+  dcSimAccumulator-=DC_SIM_STEP;steps++;
+  dcGameTick(DC_SIM_STEP,now-dcSimAccumulator);
+ }
+ if(!steps)return;
+ flushDirty();
+ skyDome.position.copy(camera.position);
+ renderer.render(scene,camera);
+ updateDinoFps(now*1000);
+}
+function dcGameTick(dt,now){
   const titleVisible = document.getElementById('title').style.display !== 'none';
   const worldSelectVisible = document.getElementById('worldSelect').style.display === 'flex';
-  if(titleVisible || worldSelectVisible){
-    updateSky(worldSelectVisible?0:dt);
-    skyDome.position.copy(camera.position);
-    renderer.render(scene, camera);
+  if(titleVisible || worldSelectVisible || !worldReady || document.getElementById('loading').style.display==='flex'){
+    updateSky(titleVisible?dt:0);
     return;
   }
   const invOpen = document.getElementById('invOverlay').style.display === 'flex';
@@ -7421,12 +7625,10 @@ function animate(){
   }
   let anyBoss = null;
   for(const m of mobs) if(m.def.boss && !m.dead){ anyBoss = m; break; }
-  if(anyBoss) showBossBar(anyBoss.type === 'dragon' ? '🐉 VOID DRAGON' : '🗿 ANCIENT GOLEM', anyBoss.hp, anyBoss.maxHp);
+  if(anyBoss) showBossBar(anyBoss.type === 'dragon' ? '🐉 VOID DRAGON' : anyBoss.type==='rex'?'🦖 TYRANT REX':'🗿 ANCIENT GOLEM', anyBoss.hp, anyBoss.maxHp);
   else hideBossBar();
   const ch = document.getElementById('crosshair');
   if(!invOpen && isMobInFront()) ch.classList.add('hit'); else ch.classList.remove('hit');
-  flushDirty();
-  skyDome.position.copy(camera.position);
   clouds.position.x += simDt * 0.5;
   if(clouds.position.x > 140) clouds.position.x -= 280;
   for(const light of portalLights){
@@ -7443,7 +7645,6 @@ function animate(){
     } else light.intensity = 0;
   }
   if(Math.floor(now) !== Math.floor(now - dt)) updateHUD();
-  renderer.render(scene, camera);
 }
 function isMobInFront(){
   if(mobs.length === 0 && fighterBots.length === 0) return false;
